@@ -51,15 +51,15 @@ usada_dates <- rbind(good_dates, cleaned_dates[nms])
 
 tidy_sports <- clean_sports(df = usada_dates, sport_col = "sport", tidy = TRUE)
 str(tidy_sports)
-#> 'data.frame':    714 obs. of  9 variables:
-#>  $ athlete           : chr  "lingafeldt, seth" "samelo do amaral, rider" "oprea, erin" "meador, laura" ...
-#>  $ sport             : chr  "weightlifting" "brazilian jiu-jitsu" "triathlon" "weightlifting" ...
-#>  $ substance_reason  : chr  "testosterone" "drostanolone; nandrolone; 19-norsteroids" "ostarine; lgd-4033; testosterone" "testosterone" ...
-#>  $ sanction_terms    : chr  "1-year suspension; loss of results" "3-year suspension; loss of results" "5-year suspension; loss of results" "4-year suspension; loss of results" ...
-#>  $ sanction_announced: chr  "09/24/2026" "09/21/2026" "09/11/2026" "09/03/2026" ...
-#>  $ sanction_date     : Date, format: "2026-09-24" "2026-09-21" ...
+#> 'data.frame':    715 obs. of  9 variables:
+#>  $ athlete           : chr  "foster, shea" "lingafeldt, seth" "samelo do amaral, rider" "oprea, erin" ...
+#>  $ sport             : chr  "para track & field" "weightlifting" "brazilian jiu-jitsu" "triathlon" ...
+#>  $ substance_reason  : chr  "roxadustat" "testosterone" "drostanolone; nandrolone; 19-norsteroids" "ostarine; lgd-4033; testosterone" ...
+#>  $ sanction_terms    : chr  "4-year suspension; loss of results" "1-year suspension; loss of results" "3-year suspension; loss of results" "5-year suspension; loss of results" ...
+#>  $ sanction_announced: chr  "10/30/2026" "09/24/2026" "09/21/2026" "09/11/2026" ...
+#>  $ sanction_date     : Date, format: "2026-10-30" "2026-09-24" ...
 #>  $ support_personnel : logi  FALSE FALSE FALSE FALSE FALSE FALSE ...
-#>  $ paralympic        : logi  FALSE FALSE FALSE FALSE FALSE FALSE ...
+#>  $ paralympic        : logi  TRUE FALSE FALSE FALSE FALSE FALSE ...
 #>  $ multiple_sports   : logi  FALSE FALSE FALSE FALSE FALSE FALSE ...
 ```
 
@@ -96,14 +96,14 @@ the sanction. See the examples below:
 
 stringr::str_view(tidy_sports[['substance_reason']], 
   "use \\(epo & hgh\\)", match = TRUE)
-#> [695] │ erythropoietin (epo) and non-analytical: <use (epo & hgh)>
+#> [696] │ erythropoietin (epo) and non-analytical: <use (epo & hgh)>
 ```
 
 ``` r
 
 stringr::str_view(tidy_sports[['substance_reason']],
   "tampering, complicity", match = TRUE)
-#> [206] │ non-analytical: <tampering, complicity>
+#> [207] │ non-analytical: <tampering, complicity>
 ```
 
 Most of the non-analytic sanctions include the terms
@@ -131,7 +131,7 @@ substances <- dplyr::mutate(.data = tidy_sports,
 substances |>
   dplyr::count(sanction_type, sort = TRUE)
 #>   sanction_type   n
-#> 1      analytic 556
+#> 1      analytic 557
 #> 2  non-analytic 158
 ```
 
@@ -159,7 +159,7 @@ substance_type_examples
 #>   athlete                 substance_reason           sanction_type substance_cat
 #>   <chr>                   <chr>                      <chr>         <chr>        
 #> 1 samelo do amaral, rider drostanolone; nandrolone;… analytic      multiple     
-#> 2 lingafeldt, seth        testosterone               analytic      single       
+#> 2 foster, shea            roxadustat                 analytic      single       
 #> 3 anmaw mengesha, adane   non-analytical: use (intr… non-analytic  multiple     
 #> 4 hobbs, aleia            non-analytical: use (intr… non-analytic  single
 ```
@@ -188,7 +188,7 @@ dplyr::mutate(substance_type_examples,
 #> 1 drostanolone; nandrolone; 19-norsteroids                     1     NA
 #> 2 non-analytical: use (intravenous infusion); tampering        1     NA
 #> 3 non-analytical: use (intravenous infusion)                  NA      1
-#> 4 testosterone                                                NA      1
+#> 4 roxadustat                                                  NA      1
 ```
 
 The `substance_cat` identifier can be used to separate sanctions with
@@ -205,7 +205,7 @@ substances <- substances |>
 substances |> 
   dplyr::count(substance_cat, sort = TRUE)
 #>   substance_cat   n
-#> 1        single 529
+#> 1        single 530
 #> 2      multiple 185
 ```
 
@@ -315,7 +315,7 @@ dplyr::mutate(substance_type_examples,
 #>   substance_reason                                      punct_match  
 #>   <chr>                                                 <chr>        
 #> 1 drostanolone; nandrolone; 19-norsteroids              ;, ;, -      
-#> 2 testosterone                                          NA           
+#> 2 roxadustat                                            NA           
 #> 3 non-analytical: use (intravenous infusion); tampering -, :, (, ), ;
 #> 4 non-analytical: use (intravenous infusion)            -, :, (, )
 ```
@@ -469,26 +469,26 @@ regular expressions (`s1_regex`), which we can use to match the
 s1_regex <- make_regex(x = dopingdata::s1_substances, wb = TRUE)
 stringr::str_view(string = tidy_substances$substance_reason,
   pattern = s1_regex, match = TRUE)
-#>  [1] │ <testosterone>
 #>  [2] │ <testosterone>
-#>  [7] │ dehydrochlormethyltestosterone (<dhcmt>)
-#> [11] │ <testosterone>
-#> [12] │ <dehydroepiandrosterone> (<dhea>)
-#> [14] │ <dehydroepiandrosterone> (<dhea>)
-#> [16] │ <androgenic anabolic steroid>
-#> [25] │ <androgenic anabolic steroid>
-#> [28] │ <dehydroepiandrosterone> (<dhea>)
-#> [29] │ <testosterone>
+#>  [3] │ <testosterone>
+#>  [8] │ dehydrochlormethyltestosterone (<dhcmt>)
+#> [12] │ <testosterone>
+#> [13] │ <dehydroepiandrosterone> (<dhea>)
+#> [15] │ <dehydroepiandrosterone> (<dhea>)
+#> [17] │ <androgenic anabolic steroid>
+#> [26] │ <androgenic anabolic steroid>
+#> [29] │ <dehydroepiandrosterone> (<dhea>)
 #> [30] │ <testosterone>
 #> [31] │ <testosterone>
-#> [33] │ <dehydroepiandrosterone> (<dhea>)
-#> [36] │ <ostarine>
-#> [38] │ <drostanolone>
-#> [39] │ <androgenic anabolic steroid>
-#> [43] │ <ostarine>
-#> [45] │ <metenolone>
-#> [47] │ <androgenic anabolic steroid>
-#> [48] │ <oxandrolone>
+#> [32] │ <testosterone>
+#> [34] │ <dehydroepiandrosterone> (<dhea>)
+#> [37] │ <ostarine>
+#> [39] │ <drostanolone>
+#> [40] │ <androgenic anabolic steroid>
+#> [44] │ <ostarine>
+#> [46] │ <metenolone>
+#> [48] │ <androgenic anabolic steroid>
+#> [49] │ <oxandrolone>
 #> ... and 357 more
 ```
 
@@ -517,9 +517,10 @@ tidy_substances |>
       substance_reason != "") |>
   dplyr::distinct(athlete, substance_reason)
 #>             athlete               substance_reason
-#> 1      koech, jonah adverse passport finding (apf)
-#> 2 brinegar, michael adverse passport finding (apf)
-#> 3   rodriguez, yair         3 whereabouts failures
+#> 1      foster, shea                     roxadustat
+#> 2      koech, jonah adverse passport finding (apf)
+#> 3 brinegar, michael adverse passport finding (apf)
+#> 4   rodriguez, yair         3 whereabouts failures
 ```
 
 The final unclassified substance is actually a result from a
@@ -789,7 +790,7 @@ Findings](https://www.usada.org/spirit-of-sport/education/alphabet-soup-results-
 tidy_substances |> 
   dplyr::count(sanction_type, substance_group) |> 
   tidyr::pivot_wider(names_from = sanction_type, values_from = n)
-#> # A tibble: 14 × 3
+#> # A tibble: 15 × 3
 #>    substance_group                       analytic `non-analytic`
 #>    <chr>                                    <int>          <int>
 #>  1 M1 MANIPULATION OF BLOOD                     3             NA
@@ -805,7 +806,8 @@ tidy_substances |>
 #> 11 S7 NARCOTICS                                 2             NA
 #> 12 S8 CANNABINOIDS                             48             NA
 #> 13 S9 GLUCOCORTICOIDS                           6             NA
-#> 14 NA                                          NA              9
+#> 14 UNCLASSIFIED                                 1             NA
+#> 15 NA                                          NA              9
 ```
 
 And the `non-analytic` sanctions are truly [Non-Analytical Anti-doping
