@@ -32,11 +32,11 @@ if (FALSE) { # \dontrun{
 get_recent("wrong")
 } # }
 get_recent(tempdir())
-#> ✔ The last modified date in '/tmp/RtmpSBj1ny': 2026-11-03
+#> ✔ The last modified date in '/tmp/Rtmp9pOu2C': 2026-11-30
 #>        dstmp 
-#> "2026-11-03" 
+#> "2026-11-30" 
 get_recent(tempdir(), full = TRUE)
-#> ✔ The last modified datetime in '/tmp/RtmpSBj1ny': 2026-11-03 15:01:21.1556804180145
-#>                              dtstmp 
-#> "2026-11-03 15:01:21.1556804180145" 
+#> ✔ The last modified datetime in '/tmp/Rtmp9pOu2C': 2026-11-30 19:24:05.80599927902222
+#>                               dtstmp 
+#> "2026-11-30 19:24:05.80599927902222" 
 ```
