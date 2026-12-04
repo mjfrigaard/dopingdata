@@ -77,6 +77,38 @@ and
 [`get_prohibited_association()`](https://mjfrigaard.github.io/dopingdata/reference/get_prohibited_association.md)
 back to back doesn’t trigger two separate scrapes.
 
+### Call stack
+
+The tree below shows how
+[`get_sanctions_data()`](https://mjfrigaard.github.io/dopingdata/reference/get_sanctions_data.md)
+uses the cache. It comes from
+[`stackcallr`](https://mjfrigaard.github.io/stackcallr/), which parses
+the files in `R/` without running them.
+[`util_cache_is_stale()`](https://mjfrigaard.github.io/dopingdata/reference/util_cache_is_stale.md)
+checks the age of the cached file. When the file is stale,
+[`update_sanctions_data()`](https://mjfrigaard.github.io/dopingdata/reference/update_sanctions_data.md)
+fetches the page, checks its columns with
+[`util_validate_cols()`](https://mjfrigaard.github.io/dopingdata/reference/util_validate_cols.md),
+and writes the cache. Otherwise
+[`util_read_cache()`](https://mjfrigaard.github.io/dopingdata/reference/util_read_cache.md)
+reads the cached copy.
+
+``` r
+
+stackcallr::call_tree_dir("../R", root = "get_sanctions_data")
+```
+
+    █─get_sanctions_data
+    ├─█─util_cache_is_stale
+    │ └─util_sanctions_cache_dir
+    ├─█─update_sanctions_data
+    │ ├─█─util_fetch_usada_sanctions_page
+    │ │ └─util_validate_cols
+    │ └─█─util_write_cache
+    │   └─util_sanctions_cache_dir
+    └─█─util_read_cache
+      └─util_sanctions_cache_dir
+
 ## Exporting the data
 
 Some common tasks (like exporting a data frame as a `.csv` file into a

@@ -45,6 +45,9 @@
     <li><a class="dropdown-item" href="../articles/classify.html">Adverse Analytical Findings</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>Visualizing Substances</h6></li>
     <li><a class="dropdown-item" href="../articles/viz-counts.html">Counts</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Code health</h6></li>
+    <li><a class="dropdown-item" href="../articles/complexity.html">Code complexity</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -146,13 +149,37 @@ page and refreshes both cached tables, so calling
 <code><a href="../reference/get_sanctions_data.html">get_sanctions_data()</a></code> and
 <code><a href="../reference/get_prohibited_association.html">get_prohibited_association()</a></code> back to back doesn’t trigger
 two separate scrapes.</p>
+<div class="section level3">
+<h3 id="call-stack">Call stack<a class="anchor" aria-label="anchor" href="#call-stack"></a>
+</h3>
+<p>The tree below shows how <code><a href="../reference/get_sanctions_data.html">get_sanctions_data()</a></code> uses the
+cache. It comes from <a href="https://mjfrigaard.github.io/stackcallr/" class="external-link"><code>stackcallr</code></a>,
+which parses the files in <code>R/</code> without running them.
+<code><a href="../reference/util_cache_is_stale.html">util_cache_is_stale()</a></code> checks the age of the cached file.
+When the file is stale, <code><a href="../reference/update_sanctions_data.html">update_sanctions_data()</a></code> fetches the
+page, checks its columns with <code><a href="../reference/util_validate_cols.html">util_validate_cols()</a></code>, and
+writes the cache. Otherwise <code><a href="../reference/util_read_cache.html">util_read_cache()</a></code> reads the
+cached copy.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"get_sanctions_data"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>█─get_sanctions_data
+├─█─util_cache_is_stale
+│ └─util_sanctions_cache_dir
+├─█─update_sanctions_data
+│ ├─█─util_fetch_usada_sanctions_page
+│ │ └─util_validate_cols
+│ └─█─util_write_cache
+│   └─util_sanctions_cache_dir
+└─█─util_read_cache
+  └─util_sanctions_cache_dir</code></pre>
+</div>
 </div>
 <div class="section level2">
 <h2 id="exporting-the-data">Exporting the data<a class="anchor" aria-label="anchor" href="#exporting-the-data"></a>
 </h2>
 <p>Some common tasks (like exporting a data frame as a <code>.csv</code>
 file into a date-stamped folder) have been wrapped in functions:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">usada_sanctions_raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_sanctions_data.html">get_sanctions_data</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">usada_sanctions_raw</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Classes 'tbl_df', 'tbl' and 'data.frame':    1060 obs. of  5 variables:</span></span>
@@ -161,13 +188,13 @@ file into a date-stamped folder) have been wrapped in functions:</p>
 <span><span class="co">#&gt;  $ Substance/Reason  : chr  "Roxadustat" "Testosterone" "Drostanolone; Nandrolone; 19-norsteroids" "Ostarine; LGD-4033; Testosterone" ...</span></span>
 <span><span class="co">#&gt;  $ Sanction Terms    : chr  "4-Year Suspension; Loss of Results" "1-Year Suspension; Loss of Results" "3-Year Suspension; Loss of Results" "5-Year Suspension; Loss of Results" ...</span></span>
 <span><span class="co">#&gt;  $ Sanction Announced: chr  "10/30/2026" "09/24/2026" "09/21/2026" "09/11/2026" ...</span></span></code></pre></div>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/export_data.html">export_data</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="va">usada_sanctions_raw</span>,</span>
 <span>  path <span class="op">=</span> <span class="st">"../dev"</span><span class="op">)</span></span></code></pre></div>
 <p>There’s also an <code><a href="../reference/export_extdata.html">export_extdata()</a></code> function if you’re
 storing the data in a package:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/export_extdata.html">export_extdata</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="va">usada_sanctions_raw</span>,</span>
 <span>  path <span class="op">=</span> <span class="st">"dev"</span><span class="op">)</span></span></code></pre></div>

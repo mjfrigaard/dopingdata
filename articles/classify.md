@@ -504,6 +504,21 @@ tidy_substances <- classify_wada_substances(
   subs_column = "substance_reason") 
 ```
 
+[`classify_wada_substances()`](https://mjfrigaard.github.io/dopingdata/reference/classify_wada_substances.md)
+checks each substance against one pattern per WADA class. It builds each
+pattern with
+[`make_regex()`](https://mjfrigaard.github.io/dopingdata/reference/make_regex.md),
+the same helper used for `s1_regex` above. The tree below comes from
+[`stackcallr`](https://mjfrigaard.github.io/stackcallr/):
+
+``` r
+
+stackcallr::call_tree_dir("../R", root = "classify_wada_substances")
+```
+
+    █─classify_wada_substances
+    └─make_regex
+
 ### **UNCLASSIFIED** single substances
 
 The following `single` substances are marked as `UNCLASSIFIED`:

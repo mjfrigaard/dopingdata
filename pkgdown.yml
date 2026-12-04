@@ -5,9 +5,10 @@ articles:
   classify: classify.html
   clean-dates: clean-dates.html
   clean-sports: clean-sports.html
+  articles/complexity: complexity.html
   scraping-usada-sanctions: scraping-usada-sanctions.html
   viz-counts: viz-counts.html
-last_built: 2026-11-30T19:24Z
+last_built: 2026-12-04T18:49Z
 urls:
   reference: https://mjfrigaard.github.io/dopingdata/reference
   article: https://mjfrigaard.github.io/dopingdata/articles

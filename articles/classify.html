@@ -45,6 +45,9 @@
     <li><a class="dropdown-item" href="../articles/classify.html">Adverse Analytical Findings</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>Visualizing Substances</h6></li>
     <li><a class="dropdown-item" href="../articles/viz-counts.html">Counts</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Code health</h6></li>
+    <li><a class="dropdown-item" href="../articles/complexity.html">Code complexity</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -514,6 +517,14 @@ the most?</em></p>
 <code class="sourceCode R"><span><span class="va">tidy_substances</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/classify_wada_substances.html">classify_wada_substances</a></span><span class="op">(</span></span>
 <span>  usada_data <span class="op">=</span> <span class="va">tidy_substances</span>,</span>
 <span>  subs_column <span class="op">=</span> <span class="st">"substance_reason"</span><span class="op">)</span> </span></code></pre></div>
+<p><code><a href="../reference/classify_wada_substances.html">classify_wada_substances()</a></code> checks each substance against
+one pattern per WADA class. It builds each pattern with
+<code><a href="../reference/make_regex.html">make_regex()</a></code>, the same helper used for
+<code>s1_regex</code> above. The tree below comes from <a href="https://mjfrigaard.github.io/stackcallr/" class="external-link"><code>stackcallr</code></a>:</p>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"classify_wada_substances"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>█─classify_wada_substances
+└─make_regex</code></pre>
 </div>
 <div class="section level3">
 <h3 id="unclassified-single-substances">
@@ -521,7 +532,7 @@ the most?</em></p>
 </h3>
 <p>The following <code>single</code> substances are marked as
 <code>UNCLASSIFIED</code>:</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tidy_substances</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span></span>
 <span>      <span class="va">substance_cat</span> <span class="op">==</span> <span class="st">"single"</span> <span class="op">&amp;</span> </span>
@@ -535,7 +546,7 @@ the most?</em></p>
 <span><span class="co">#&gt; 4   rodriguez, yair         3 whereabouts failures</span></span></code></pre></div>
 <p>The final unclassified substance is actually a result from a
 miss-classified sanction type (for <code>rodriguez, yair</code>).</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tidy_substances</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">athlete</span> <span class="op">==</span> <span class="st">"rodriguez, yair"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">athlete</span>, <span class="va">substance_reason</span>, <span class="va">substance_group</span>, <span class="va">sanction_type</span><span class="op">)</span></span>
@@ -544,7 +555,7 @@ miss-classified sanction type (for <code>rodriguez, yair</code>).</p>
 <p>For this particular athlete, 1) the <code>sanction_type</code> should
 be <code>non-analytic</code>, and 2) the <code>substance_group</code>
 should be missing (<code>NA_character_</code>)</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tidy_substances</span> <span class="op">&lt;-</span> <span class="va">tidy_substances</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>sanction_type <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span></span>
 <span>    <span class="va">athlete</span> <span class="op">==</span> <span class="st">"rodriguez, yair"</span> <span class="op">~</span> <span class="st">"non-analytic"</span>,</span>
@@ -564,7 +575,7 @@ should be missing (<code>NA_character_</code>)</p>
 <h3 id="unclassified-multiple-substances">
 <strong>UNCLASSIFIED</strong> multiple substances<a class="anchor" aria-label="anchor" href="#unclassified-multiple-substances"></a>
 </h3>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tidy_substances</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span></span>
 <span>      <span class="va">substance_cat</span> <span class="op">==</span> <span class="st">"multiple"</span> <span class="op">&amp;</span> </span>
@@ -608,7 +619,7 @@ also added to their relative vector and regular expression in
 </h3>
 <p><code><a href="../reference/reclass_substance.html">reclass_substance()</a></code> takes a <code>df</code>,
 <code>substance</code>, and <code>value</code>:</p>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># 2a-methyl-5a-androstan-3a-ol-17-one ----</span></span>
 <span><span class="co"># https://www.wada-ama.org/en/prohibited-list?page=0&amp;q=arimistane&amp;all=1#search-anchor</span></span>
 <span><span class="va">tidy_substances</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reclass_substance.html">reclass_substance</a></span><span class="op">(</span></span>
@@ -728,7 +739,7 @@ also added to their relative vector and regular expression in
 <p>After reclassifying the substances above, remaining
 <code>UNCLASSIFIED</code>/<code>multiple</code> sanctions are all
 non-analytic:</p>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tidy_substances</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span></span>
 <span>      <span class="va">substance_cat</span> <span class="op">==</span> <span class="st">"multiple"</span> <span class="op">&amp;</span> </span>
@@ -745,7 +756,7 @@ non-analytic:</p>
 <p>Changing the <code>sanction_type</code> classification to
 non-analytic requires missing (<code>NA_character_</code>) values for
 <code>substance_group</code>:</p>
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Change sanction_type to non-analytic</span></span>
 <span><span class="va">tidy_substances</span> <span class="op">&lt;-</span> <span class="va">tidy_substances</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
@@ -768,7 +779,7 @@ non-analytic requires missing (<code>NA_character_</code>) values for
 <span>      <span class="cn">TRUE</span> <span class="op">~</span> <span class="va">substance_group</span><span class="op">)</span></span>
 <span>    <span class="op">)</span> </span></code></pre></div>
 <p>Remove the empty <code>substance_reason</code> values:</p>
-<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tidy_substances</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">tidy_substances</span>, <span class="va">substance_reason</span> <span class="op">!=</span> <span class="st">""</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
@@ -777,7 +788,7 @@ non-analytic requires missing (<code>NA_character_</code>) values for
 </h2>
 <p>Now all the substances have been properly classified as <a href="https://www.usada.org/spirit-of-sport/education/alphabet-soup-results-management/#:~:text" class="external-link">Adverse
 Analytical Findings</a>.</p>
-<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tidy_substances</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">sanction_type</span>, <span class="va">substance_group</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">sanction_type</span>, values_from <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span>
@@ -801,7 +812,7 @@ Analytical Findings</a>.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">15</span> <span style="color: #BB0000;">NA</span>                                          <span style="color: #BB0000;">NA</span>              9</span></span></code></pre></div>
 <p>And the <code>non-analytic</code> sanctions are truly <a href="https://www.usada.org/spirit-of-sport/education/non-analytical-anti-doping-rule-violations/" class="external-link">Non-Analytical
 Anti-doping Rule Violations</a>.</p>
-<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">tidy_substances</span>, <span class="va">sanction_type</span> <span class="op">==</span> <span class="st">"non-analytic"</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">substance_reason</span>, <span class="va">substance_cat</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">substance_cat</span>, values_from <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span>
