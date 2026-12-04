@@ -20,6 +20,10 @@ navbar:
       - text: "Visualizing Substances"
       - text: Counts
         href: articles/viz-counts.html
+      - text: -------
+      - text: "Code health"
+      - text: Code complexity
+        href: articles/complexity.html
 
 reference:
 - title: Harvesting Data

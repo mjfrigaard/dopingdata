@@ -33,6 +33,7 @@ Suggests:
     knitr,
     rmarkdown,
     spelling,
+    stackcallr,
     testthat,
     tibble,
     tidyr,
@@ -40,10 +41,12 @@ Suggests:
 VignetteBuilder: 
     knitr
 Config/testthat/edition: 3
+Config/Needs/website: mjfrigaard/glockr, rprojroot
 Encoding: UTF-8
 Language: en-US
 LazyData: true
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.0
 Remotes:
-    dmi3kno/polite
+    dmi3kno/polite,
+    mjfrigaard/stackcallr

@@ -90,6 +90,18 @@ update_sanctions_data(verbose = TRUE)
 so calling `get_sanctions_data()` and `get_prohibited_association()` back to back doesn't trigger
 two separate scrapes.
 
+### Call stack
+
+The tree below shows how `get_sanctions_data()` uses the cache. It comes from [`stackcallr`](https://mjfrigaard.github.io/stackcallr/), which parses the files in `R/` without running them. `util_cache_is_stale()` checks the age of the cached file. When the file is stale, `update_sanctions_data()` fetches the page, checks its columns with `util_validate_cols()`, and writes the cache. Otherwise `util_read_cache()` reads the cached copy.
+
+```{r}
+#| label: call-stack-get-sanctions-data
+#| eval: !expr requireNamespace("stackcallr", quietly = TRUE)
+#| collapse: false
+#| comment: ""
+stackcallr::call_tree_dir("../R", root = "get_sanctions_data")
+```
+
 ## Exporting the data
 
 Some common tasks (like exporting a data frame as a `.csv` file into a date-stamped folder) have

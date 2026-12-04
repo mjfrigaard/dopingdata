@@ -313,6 +313,16 @@ tidy_substances <- classify_wada_substances(
   subs_column = "substance_reason") 
 ```
 
+`classify_wada_substances()` checks each substance against one pattern per WADA class. It builds each pattern with `make_regex()`, the same helper used for `s1_regex` above. The tree below comes from [`stackcallr`](https://mjfrigaard.github.io/stackcallr/):
+
+```{r}
+#| label: call-stack-classify-wada-substances
+#| eval: !expr requireNamespace("stackcallr", quietly = TRUE)
+#| collapse: false
+#| comment: ""
+stackcallr::call_tree_dir("../R", root = "classify_wada_substances")
+```
+
 ```{r REMOVE-SUBSTANCE-DATA, echo=FALSE}
 remove(list = ls()[grep(pattern = "mult|single|pth|regex", ls())])
 ```
