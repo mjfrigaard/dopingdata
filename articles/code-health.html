@@ -95,16 +95,42 @@
 <p>Run the tests, then measure line coverage with <code>covr</code>:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">testthat</span><span class="fu">::</span><span class="fu"><a href="https://testthat.r-lib.org/reference/test_package.html" class="external-link">test_local</a></span><span class="op">(</span><span class="st">".."</span>, reporter <span class="op">=</span> <span class="st">"summary"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu">testthat</span><span class="fu">::</span><span class="fu"><a href="https://testthat.r-lib.org/reference/test_package.html" class="external-link">test_local</a></span><span class="op">(</span><span class="st">".."</span>, reporter <span class="op">=</span> <span class="st">"summary"</span>, stop_on_failure <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; add_match_col: .</span></span>
 <span><span class="co">#&gt; classify_wada_substances: .</span></span>
 <span><span class="co">#&gt; clean_dates: .</span></span>
 <span><span class="co">#&gt; clean_sports: ......</span></span>
+<span><span class="co">#&gt; clip_top_file: .....</span></span>
+<span><span class="co">#&gt; i Try one of: csv, rds, txt, tsv, or dat</span></span>
+<span><span class="co">#&gt; .</span></span>
 <span><span class="co">#&gt; create_word_boundary: .</span></span>
+<span><span class="co">#&gt; dtstamp: ....</span></span>
+<span><span class="co">#&gt; export_data:</span></span>
+<span><span class="co">#&gt; Exporting data: /tmp/Rtmp7AG8aK/file4444687ad476/2026-12-10/2026-12-10-df.csv</span></span>
+<span><span class="co">#&gt; ..</span></span>
+<span><span class="co">#&gt; Exporting data: /tmp/Rtmp7AG8aK/file4444687ad476/2026-12-10/2026-12-10-df.rds</span></span>
+<span><span class="co">#&gt; ..</span></span>
+<span><span class="co">#&gt; Exporting data: /tmp/Rtmp7AG8aK/file4444687ad476/2026-12-10/2026-12-10-df.tsv</span></span>
+<span><span class="co">#&gt; ....</span></span>
+<span><span class="co">#&gt; export_extdata:</span></span>
+<span><span class="co">#&gt; Exporting data: inst/extdata/raw/2026-12-10/2026-12-10-df.csv</span></span>
+<span><span class="co">#&gt; ..</span></span>
+<span><span class="co">#&gt; Exporting data: inst/extdata/raw/2026-12-10/2026-12-10-df.rds</span></span>
+<span><span class="co">#&gt; ..</span></span>
+<span><span class="co">#&gt; Exporting data: inst/extdata/raw/2026-12-10/2026-12-10-df.tsv</span></span>
+<span><span class="co">#&gt; ...</span></span>
+<span><span class="co">#&gt; get_recent_file: ......</span></span>
+<span><span class="co">#&gt; get_recent: .....</span></span>
 <span><span class="co">#&gt; get_sanctions_data: .........</span></span>
 <span><span class="co">#&gt; make_regex: ...</span></span>
+<span><span class="co">#&gt; nin: ..</span></span>
+<span><span class="co">#&gt; pivot_term_long: .....</span></span>
+<span><span class="co">#&gt; polite-scrape: ............</span></span>
 <span><span class="co">#&gt; process_text: ....</span></span>
 <span><span class="co">#&gt; reclass_substance: .</span></span>
+<span><span class="co">#&gt; split_cols: .....</span></span>
+<span><span class="co">#&gt; theme_ggp2g: ...</span></span>
+<span><span class="co">#&gt; verify_inst_path: ..</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ══ DONE ════════════════════════════════════════════════════════════════════════</span></span></code></pre></div>
 </div>
@@ -112,28 +138,28 @@
 <div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cov</span> <span class="op">&lt;-</span> <span class="fu">covr</span><span class="fu">::</span><span class="fu"><a href="https://covr.r-lib.org/reference/package_coverage.html" class="external-link">package_coverage</a></span><span class="op">(</span><span class="st">".."</span><span class="op">)</span></span>
 <span><span class="va">cov</span></span>
-<span><span class="co">#&gt; dopingdata Coverage: 17.58%</span></span>
+<span><span class="co">#&gt; dopingdata Coverage: 79.33%</span></span>
 <span><span class="co">#&gt; R/classify_wada_substances.R: 0.00%</span></span>
 <span><span class="co">#&gt; R/clean_dates.R: 0.00%</span></span>
-<span><span class="co">#&gt; R/clip_top_file.R: 0.00%</span></span>
 <span><span class="co">#&gt; R/create_word_boundary.R: 0.00%</span></span>
-<span><span class="co">#&gt; R/dtstamp.R: 0.00%</span></span>
-<span><span class="co">#&gt; R/export_data.R: 0.00%</span></span>
-<span><span class="co">#&gt; R/export_extdata.R: 0.00%</span></span>
-<span><span class="co">#&gt; R/get_recent_file.R: 0.00%</span></span>
-<span><span class="co">#&gt; R/get_recent.R: 0.00%</span></span>
-<span><span class="co">#&gt; R/pivot_term_long.R: 0.00%</span></span>
-<span><span class="co">#&gt; R/polite-scrape.R: 0.00%</span></span>
 <span><span class="co">#&gt; R/reclass_substance.R: 0.00%</span></span>
-<span><span class="co">#&gt; R/split_cols.R: 0.00%</span></span>
-<span><span class="co">#&gt; R/theme_ggp2g.R: 0.00%</span></span>
-<span><span class="co">#&gt; R/verify_inst_path.R: 0.00%</span></span>
 <span><span class="co">#&gt; R/get_sanctions_data.R: 68.09%</span></span>
+<span><span class="co">#&gt; R/verify_inst_path.R: 75.00%</span></span>
+<span><span class="co">#&gt; R/polite-scrape.R: 75.61%</span></span>
 <span><span class="co">#&gt; R/process_text.R: 87.50%</span></span>
+<span><span class="co">#&gt; R/clip_top_file.R: 88.89%</span></span>
 <span><span class="co">#&gt; R/clean_sports.R: 93.75%</span></span>
+<span><span class="co">#&gt; R/export_data.R: 95.45%</span></span>
+<span><span class="co">#&gt; R/export_extdata.R: 95.65%</span></span>
+<span><span class="co">#&gt; R/get_recent_file.R: 97.62%</span></span>
 <span><span class="co">#&gt; R/add_match_col.R: 100.00%</span></span>
+<span><span class="co">#&gt; R/dtstamp.R: 100.00%</span></span>
+<span><span class="co">#&gt; R/get_recent.R: 100.00%</span></span>
 <span><span class="co">#&gt; R/make_regex.R: 100.00%</span></span>
-<span><span class="co">#&gt; R/nin.R: 100.00%</span></span></code></pre></div>
+<span><span class="co">#&gt; R/nin.R: 100.00%</span></span>
+<span><span class="co">#&gt; R/pivot_term_long.R: 100.00%</span></span>
+<span><span class="co">#&gt; R/split_cols.R: 100.00%</span></span>
+<span><span class="co">#&gt; R/theme_ggp2g.R: 100.00%</span></span></code></pre></div>
 </div>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
@@ -184,157 +210,15 @@
 <span><span class="co">#&gt; 50               R/clean_dates.R                     clean_dates   43     0</span></span>
 <span><span class="co">#&gt; 51               R/clean_dates.R                     clean_dates   44     0</span></span>
 <span><span class="co">#&gt; 67              R/clean_sports.R                    clean_sports   40     0</span></span>
-<span><span class="co">#&gt; 68             R/clip_top_file.R                   clip_top_file   15     0</span></span>
-<span><span class="co">#&gt; 69             R/clip_top_file.R                   clip_top_file   16     0</span></span>
-<span><span class="co">#&gt; 70             R/clip_top_file.R                   clip_top_file   17     0</span></span>
-<span><span class="co">#&gt; 71             R/clip_top_file.R                   clip_top_file   18     0</span></span>
-<span><span class="co">#&gt; 72             R/clip_top_file.R                   clip_top_file   19     0</span></span>
-<span><span class="co">#&gt; 73             R/clip_top_file.R                   clip_top_file   20     0</span></span>
-<span><span class="co">#&gt; 74             R/clip_top_file.R                   clip_top_file   21     0</span></span>
-<span><span class="co">#&gt; 75             R/clip_top_file.R                   clip_top_file   22     0</span></span>
-<span><span class="co">#&gt; 76             R/clip_top_file.R                   clip_top_file   23     0</span></span>
 <span><span class="co">#&gt; 77             R/clip_top_file.R                   clip_top_file   24     0</span></span>
 <span><span class="co">#&gt; 78             R/clip_top_file.R                   clip_top_file   25     0</span></span>
-<span><span class="co">#&gt; 79             R/clip_top_file.R                   clip_top_file   27     0</span></span>
-<span><span class="co">#&gt; 80             R/clip_top_file.R                   clip_top_file   28     0</span></span>
-<span><span class="co">#&gt; 81             R/clip_top_file.R                   clip_top_file   29     0</span></span>
-<span><span class="co">#&gt; 82             R/clip_top_file.R                   clip_top_file   30     0</span></span>
-<span><span class="co">#&gt; 83             R/clip_top_file.R                   clip_top_file   32     0</span></span>
-<span><span class="co">#&gt; 84             R/clip_top_file.R                   clip_top_file   34     0</span></span>
-<span><span class="co">#&gt; 85             R/clip_top_file.R                   clip_top_file   35     0</span></span>
 <span><span class="co">#&gt; 86      R/create_word_boundary.R            create_word_boundary   14     0</span></span>
 <span><span class="co">#&gt; 87      R/create_word_boundary.R            create_word_boundary   15     0</span></span>
 <span><span class="co">#&gt; 88      R/create_word_boundary.R            create_word_boundary   16     0</span></span>
 <span><span class="co">#&gt; 89      R/create_word_boundary.R            create_word_boundary   17     0</span></span>
-<span><span class="co">#&gt; 90                   R/dtstamp.R                         dtstamp   18     0</span></span>
-<span><span class="co">#&gt; 91                   R/dtstamp.R                         dtstamp   19     0</span></span>
-<span><span class="co">#&gt; 92                   R/dtstamp.R                         dtstamp   20     0</span></span>
-<span><span class="co">#&gt; 93                   R/dtstamp.R                         dtstamp   21     0</span></span>
-<span><span class="co">#&gt; 94                   R/dtstamp.R                         dtstamp   22     0</span></span>
-<span><span class="co">#&gt; 95                   R/dtstamp.R                         dtstamp   24     0</span></span>
-<span><span class="co">#&gt; 96                   R/dtstamp.R                         dtstamp   25     0</span></span>
-<span><span class="co">#&gt; 97                   R/dtstamp.R                         dtstamp   26     0</span></span>
-<span><span class="co">#&gt; 98                   R/dtstamp.R                         dtstamp   27     0</span></span>
-<span><span class="co">#&gt; 99                   R/dtstamp.R                         dtstamp   28     0</span></span>
-<span><span class="co">#&gt; 100                  R/dtstamp.R                         dtstamp   29     0</span></span>
-<span><span class="co">#&gt; 101                  R/dtstamp.R                         dtstamp   30     0</span></span>
-<span><span class="co">#&gt; 102                  R/dtstamp.R                         dtstamp   31     0</span></span>
-<span><span class="co">#&gt; 103                  R/dtstamp.R                         dtstamp   34     0</span></span>
-<span><span class="co">#&gt; 104                  R/dtstamp.R                         dtstamp   36     0</span></span>
-<span><span class="co">#&gt; 105                  R/dtstamp.R                         dtstamp   37     0</span></span>
-<span><span class="co">#&gt; 106                  R/dtstamp.R                         dtstamp   39     0</span></span>
-<span><span class="co">#&gt; 107                  R/dtstamp.R                         dtstamp   42     0</span></span>
-<span><span class="co">#&gt; 108                  R/dtstamp.R                         dtstamp   43     0</span></span>
-<span><span class="co">#&gt; 109                  R/dtstamp.R                         dtstamp   44     0</span></span>
-<span><span class="co">#&gt; 110                  R/dtstamp.R                         dtstamp   45     0</span></span>
-<span><span class="co">#&gt; 111                  R/dtstamp.R                         dtstamp   47     0</span></span>
-<span><span class="co">#&gt; 112                  R/dtstamp.R                         dtstamp   49     0</span></span>
-<span><span class="co">#&gt; 113              R/export_data.R                     export_data   18     0</span></span>
-<span><span class="co">#&gt; 114              R/export_data.R                     export_data   20     0</span></span>
-<span><span class="co">#&gt; 115              R/export_data.R                     export_data   21     0</span></span>
-<span><span class="co">#&gt; 116              R/export_data.R                     export_data   23     0</span></span>
-<span><span class="co">#&gt; 117              R/export_data.R                     export_data   25     0</span></span>
-<span><span class="co">#&gt; 118              R/export_data.R                     export_data   26     0</span></span>
-<span><span class="co">#&gt; 119              R/export_data.R                     export_data   27     0</span></span>
-<span><span class="co">#&gt; 120              R/export_data.R                     export_data   28     0</span></span>
-<span><span class="co">#&gt; 121              R/export_data.R                     export_data   29     0</span></span>
-<span><span class="co">#&gt; 122              R/export_data.R                     export_data   30     0</span></span>
-<span><span class="co">#&gt; 123              R/export_data.R                     export_data   32     0</span></span>
-<span><span class="co">#&gt; 124              R/export_data.R                     export_data   36     0</span></span>
-<span><span class="co">#&gt; 125              R/export_data.R                     export_data   37     0</span></span>
-<span><span class="co">#&gt; 126              R/export_data.R                     export_data   38     0</span></span>
-<span><span class="co">#&gt; 127              R/export_data.R                     export_data   39     0</span></span>
-<span><span class="co">#&gt; 128              R/export_data.R                     export_data   40     0</span></span>
-<span><span class="co">#&gt; 129              R/export_data.R                     export_data   41     0</span></span>
-<span><span class="co">#&gt; 130              R/export_data.R                     export_data   42     0</span></span>
-<span><span class="co">#&gt; 131              R/export_data.R                     export_data   44     0</span></span>
-<span><span class="co">#&gt; 132              R/export_data.R                     export_data   47     0</span></span>
 <span><span class="co">#&gt; 133              R/export_data.R                     export_data   48     0</span></span>
-<span><span class="co">#&gt; 134              R/export_data.R                     export_data   50     0</span></span>
-<span><span class="co">#&gt; 135           R/export_extdata.R                  export_extdata   14     0</span></span>
-<span><span class="co">#&gt; 136           R/export_extdata.R                  export_extdata   16     0</span></span>
-<span><span class="co">#&gt; 137           R/export_extdata.R                  export_extdata   18     0</span></span>
-<span><span class="co">#&gt; 138           R/export_extdata.R                  export_extdata   20     0</span></span>
-<span><span class="co">#&gt; 139           R/export_extdata.R                  export_extdata   22     0</span></span>
-<span><span class="co">#&gt; 140           R/export_extdata.R                  export_extdata   24     0</span></span>
-<span><span class="co">#&gt; 141           R/export_extdata.R                  export_extdata   25     0</span></span>
-<span><span class="co">#&gt; 142           R/export_extdata.R                  export_extdata   26     0</span></span>
-<span><span class="co">#&gt; 143           R/export_extdata.R                  export_extdata   27     0</span></span>
-<span><span class="co">#&gt; 144           R/export_extdata.R                  export_extdata   28     0</span></span>
-<span><span class="co">#&gt; 145           R/export_extdata.R                  export_extdata   29     0</span></span>
-<span><span class="co">#&gt; 146           R/export_extdata.R                  export_extdata   31     0</span></span>
-<span><span class="co">#&gt; 147           R/export_extdata.R                  export_extdata   35     0</span></span>
-<span><span class="co">#&gt; 148           R/export_extdata.R                  export_extdata   36     0</span></span>
-<span><span class="co">#&gt; 149           R/export_extdata.R                  export_extdata   37     0</span></span>
-<span><span class="co">#&gt; 150           R/export_extdata.R                  export_extdata   38     0</span></span>
-<span><span class="co">#&gt; 151           R/export_extdata.R                  export_extdata   39     0</span></span>
-<span><span class="co">#&gt; 152           R/export_extdata.R                  export_extdata   40     0</span></span>
-<span><span class="co">#&gt; 153           R/export_extdata.R                  export_extdata   41     0</span></span>
-<span><span class="co">#&gt; 154           R/export_extdata.R                  export_extdata   43     0</span></span>
-<span><span class="co">#&gt; 155           R/export_extdata.R                  export_extdata   46     0</span></span>
 <span><span class="co">#&gt; 156           R/export_extdata.R                  export_extdata   47     0</span></span>
-<span><span class="co">#&gt; 157           R/export_extdata.R                  export_extdata   49     0</span></span>
-<span><span class="co">#&gt; 158          R/get_recent_file.R                 get_recent_file   17     0</span></span>
-<span><span class="co">#&gt; 159          R/get_recent_file.R                 get_recent_file   18     0</span></span>
 <span><span class="co">#&gt; 160          R/get_recent_file.R                 get_recent_file   20     0</span></span>
-<span><span class="co">#&gt; 161          R/get_recent_file.R                 get_recent_file   23     0</span></span>
-<span><span class="co">#&gt; 162          R/get_recent_file.R                 get_recent_file   24     0</span></span>
-<span><span class="co">#&gt; 163          R/get_recent_file.R                 get_recent_file   27     0</span></span>
-<span><span class="co">#&gt; 164          R/get_recent_file.R                 get_recent_file   28     0</span></span>
-<span><span class="co">#&gt; 165          R/get_recent_file.R                 get_recent_file   29     0</span></span>
-<span><span class="co">#&gt; 166          R/get_recent_file.R                 get_recent_file   30     0</span></span>
-<span><span class="co">#&gt; 167          R/get_recent_file.R                 get_recent_file   31     0</span></span>
-<span><span class="co">#&gt; 168          R/get_recent_file.R                 get_recent_file   32     0</span></span>
-<span><span class="co">#&gt; 169          R/get_recent_file.R                 get_recent_file   33     0</span></span>
-<span><span class="co">#&gt; 170          R/get_recent_file.R                 get_recent_file   34     0</span></span>
-<span><span class="co">#&gt; 171          R/get_recent_file.R                 get_recent_file   35     0</span></span>
-<span><span class="co">#&gt; 172          R/get_recent_file.R                 get_recent_file   36     0</span></span>
-<span><span class="co">#&gt; 173          R/get_recent_file.R                 get_recent_file   38     0</span></span>
-<span><span class="co">#&gt; 174          R/get_recent_file.R                 get_recent_file   39     0</span></span>
-<span><span class="co">#&gt; 175          R/get_recent_file.R                 get_recent_file   40     0</span></span>
-<span><span class="co">#&gt; 176          R/get_recent_file.R                 get_recent_file   41     0</span></span>
-<span><span class="co">#&gt; 177          R/get_recent_file.R                 get_recent_file   42     0</span></span>
-<span><span class="co">#&gt; 178          R/get_recent_file.R                 get_recent_file   43     0</span></span>
-<span><span class="co">#&gt; 179          R/get_recent_file.R                 get_recent_file   44     0</span></span>
-<span><span class="co">#&gt; 180          R/get_recent_file.R                 get_recent_file   47     0</span></span>
-<span><span class="co">#&gt; 181          R/get_recent_file.R                 get_recent_file   48     0</span></span>
-<span><span class="co">#&gt; 182          R/get_recent_file.R                 get_recent_file   51     0</span></span>
-<span><span class="co">#&gt; 183          R/get_recent_file.R                 get_recent_file   53     0</span></span>
-<span><span class="co">#&gt; 184          R/get_recent_file.R                 get_recent_file   54     0</span></span>
-<span><span class="co">#&gt; 185          R/get_recent_file.R                 get_recent_file   56     0</span></span>
-<span><span class="co">#&gt; 186          R/get_recent_file.R                 get_recent_file   57     0</span></span>
-<span><span class="co">#&gt; 187          R/get_recent_file.R                 get_recent_file   60     0</span></span>
-<span><span class="co">#&gt; 188          R/get_recent_file.R                 get_recent_file   61     0</span></span>
-<span><span class="co">#&gt; 189          R/get_recent_file.R                 get_recent_file   63     0</span></span>
-<span><span class="co">#&gt; 190          R/get_recent_file.R                 get_recent_file   65     0</span></span>
-<span><span class="co">#&gt; 191          R/get_recent_file.R                 get_recent_file   66     0</span></span>
-<span><span class="co">#&gt; 192          R/get_recent_file.R                 get_recent_file   67     0</span></span>
-<span><span class="co">#&gt; 193          R/get_recent_file.R                 get_recent_file   68     0</span></span>
-<span><span class="co">#&gt; 194          R/get_recent_file.R                 get_recent_file   69     0</span></span>
-<span><span class="co">#&gt; 195          R/get_recent_file.R                 get_recent_file   70     0</span></span>
-<span><span class="co">#&gt; 196          R/get_recent_file.R                 get_recent_file   73     0</span></span>
-<span><span class="co">#&gt; 197          R/get_recent_file.R                 get_recent_file   74     0</span></span>
-<span><span class="co">#&gt; 198          R/get_recent_file.R                 get_recent_file   75     0</span></span>
-<span><span class="co">#&gt; 199          R/get_recent_file.R                 get_recent_file   76     0</span></span>
-<span><span class="co">#&gt; 200               R/get_recent.R                      get_recent   21     0</span></span>
-<span><span class="co">#&gt; 201               R/get_recent.R                      get_recent   22     0</span></span>
-<span><span class="co">#&gt; 202               R/get_recent.R                      get_recent   24     0</span></span>
-<span><span class="co">#&gt; 203               R/get_recent.R                      get_recent   25     0</span></span>
-<span><span class="co">#&gt; 204               R/get_recent.R                      get_recent   26     0</span></span>
-<span><span class="co">#&gt; 205               R/get_recent.R                      get_recent   27     0</span></span>
-<span><span class="co">#&gt; 206               R/get_recent.R                      get_recent   28     0</span></span>
-<span><span class="co">#&gt; 207               R/get_recent.R                      get_recent   29     0</span></span>
-<span><span class="co">#&gt; 208               R/get_recent.R                      get_recent   30     0</span></span>
-<span><span class="co">#&gt; 209               R/get_recent.R                      get_recent   31     0</span></span>
-<span><span class="co">#&gt; 210               R/get_recent.R                      get_recent   32     0</span></span>
-<span><span class="co">#&gt; 211               R/get_recent.R                      get_recent   35     0</span></span>
-<span><span class="co">#&gt; 212               R/get_recent.R                      get_recent   36     0</span></span>
-<span><span class="co">#&gt; 213               R/get_recent.R                      get_recent   37     0</span></span>
-<span><span class="co">#&gt; 214               R/get_recent.R                      get_recent   38     0</span></span>
-<span><span class="co">#&gt; 215               R/get_recent.R                      get_recent   40     0</span></span>
-<span><span class="co">#&gt; 216               R/get_recent.R                      get_recent   41     0</span></span>
-<span><span class="co">#&gt; 217               R/get_recent.R                      get_recent   42     0</span></span>
-<span><span class="co">#&gt; 218               R/get_recent.R                      get_recent   44     0</span></span>
 <span><span class="co">#&gt; 220       R/get_sanctions_data.R util_fetch_usada_sanctions_page   12     0</span></span>
 <span><span class="co">#&gt; 225       R/get_sanctions_data.R util_fetch_usada_sanctions_page   19     0</span></span>
 <span><span class="co">#&gt; 226       R/get_sanctions_data.R util_fetch_usada_sanctions_page   20     0</span></span>
@@ -350,54 +234,16 @@
 <span><span class="co">#&gt; 246       R/get_sanctions_data.R        util_sanctions_cache_dir   67     0</span></span>
 <span><span class="co">#&gt; 247       R/get_sanctions_data.R        util_sanctions_cache_dir   69     0</span></span>
 <span><span class="co">#&gt; 258       R/get_sanctions_data.R           update_sanctions_data  128     0</span></span>
-<span><span class="co">#&gt; 272          R/pivot_term_long.R                 pivot_term_long   16     0</span></span>
-<span><span class="co">#&gt; 273          R/pivot_term_long.R                 pivot_term_long   17     0</span></span>
-<span><span class="co">#&gt; 274          R/pivot_term_long.R                 pivot_term_long   18     0</span></span>
-<span><span class="co">#&gt; 275          R/pivot_term_long.R                 pivot_term_long   19     0</span></span>
-<span><span class="co">#&gt; 276          R/pivot_term_long.R                 pivot_term_long   22     0</span></span>
-<span><span class="co">#&gt; 277          R/pivot_term_long.R                 pivot_term_long   23     0</span></span>
-<span><span class="co">#&gt; 278          R/pivot_term_long.R                 pivot_term_long   25     0</span></span>
-<span><span class="co">#&gt; 279            R/polite-scrape.R                     %otherwise%    8     0</span></span>
-<span><span class="co">#&gt; 280            R/polite-scrape.R               polite_fetch_rtxt   20     0</span></span>
-<span><span class="co">#&gt; 281            R/polite-scrape.R               polite_fetch_rtxt   21     0</span></span>
-<span><span class="co">#&gt; 282            R/polite-scrape.R               polite_fetch_rtxt   22     0</span></span>
-<span><span class="co">#&gt; 283            R/polite-scrape.R               polite_fetch_rtxt   23     0</span></span>
-<span><span class="co">#&gt; 284            R/polite-scrape.R               polite_fetch_rtxt   25     0</span></span>
-<span><span class="co">#&gt; 285            R/polite-scrape.R               polite_fetch_rtxt   27     0</span></span>
 <span><span class="co">#&gt; 286            R/polite-scrape.R               polite_fetch_rtxt   28     0</span></span>
 <span><span class="co">#&gt; 287            R/polite-scrape.R               polite_fetch_rtxt   29     0</span></span>
 <span><span class="co">#&gt; 288            R/polite-scrape.R               polite_fetch_rtxt   30     0</span></span>
-<span><span class="co">#&gt; 289            R/polite-scrape.R               polite_fetch_rtxt   33     0</span></span>
-<span><span class="co">#&gt; 290            R/polite-scrape.R                      check_rtxt   46     0</span></span>
-<span><span class="co">#&gt; 291            R/polite-scrape.R                      check_rtxt   47     0</span></span>
-<span><span class="co">#&gt; 292            R/polite-scrape.R                      check_rtxt   48     0</span></span>
-<span><span class="co">#&gt; 293            R/polite-scrape.R                      check_rtxt   49     0</span></span>
-<span><span class="co">#&gt; 294            R/polite-scrape.R                      check_rtxt   51     0</span></span>
-<span><span class="co">#&gt; 295            R/polite-scrape.R                      check_rtxt   52     0</span></span>
-<span><span class="co">#&gt; 296            R/polite-scrape.R                      check_rtxt   54     0</span></span>
-<span><span class="co">#&gt; 297            R/polite-scrape.R                      check_rtxt   57     0</span></span>
-<span><span class="co">#&gt; 298            R/polite-scrape.R                  guess_basename   66     0</span></span>
-<span><span class="co">#&gt; 299            R/polite-scrape.R                  guess_basename   67     0</span></span>
 <span><span class="co">#&gt; 300            R/polite-scrape.R                  guess_basename   68     0</span></span>
 <span><span class="co">#&gt; 301            R/polite-scrape.R                  guess_basename   69     0</span></span>
 <span><span class="co">#&gt; 302            R/polite-scrape.R                  guess_basename   70     0</span></span>
 <span><span class="co">#&gt; 303            R/polite-scrape.R                  guess_basename   71     0</span></span>
 <span><span class="co">#&gt; 304            R/polite-scrape.R                  guess_basename   72     0</span></span>
-<span><span class="co">#&gt; 305            R/polite-scrape.R                  guess_basename   75     0</span></span>
-<span><span class="co">#&gt; 306            R/polite-scrape.R            polite_download_file   99     0</span></span>
-<span><span class="co">#&gt; 307            R/polite-scrape.R            polite_download_file  100     0</span></span>
 <span><span class="co">#&gt; 308            R/polite-scrape.R            polite_download_file  103     0</span></span>
-<span><span class="co">#&gt; 309            R/polite-scrape.R            polite_download_file  105     0</span></span>
-<span><span class="co">#&gt; 310            R/polite-scrape.R            polite_download_file  107     0</span></span>
-<span><span class="co">#&gt; 311            R/polite-scrape.R            polite_download_file  108     0</span></span>
-<span><span class="co">#&gt; 312            R/polite-scrape.R            polite_download_file  109     0</span></span>
-<span><span class="co">#&gt; 313            R/polite-scrape.R            polite_download_file  111     0</span></span>
-<span><span class="co">#&gt; 314            R/polite-scrape.R            polite_download_file  112     0</span></span>
-<span><span class="co">#&gt; 315            R/polite-scrape.R            polite_download_file  113     0</span></span>
 <span><span class="co">#&gt; 316            R/polite-scrape.R            polite_download_file  114     0</span></span>
-<span><span class="co">#&gt; 317            R/polite-scrape.R            polite_download_file  115     0</span></span>
-<span><span class="co">#&gt; 318            R/polite-scrape.R            polite_download_file  116     0</span></span>
-<span><span class="co">#&gt; 319            R/polite-scrape.R            polite_download_file  117     0</span></span>
 <span><span class="co">#&gt; 330             R/process_text.R                    process_text   41     0</span></span>
 <span><span class="co">#&gt; 331             R/process_text.R                    process_text   42     0</span></span>
 <span><span class="co">#&gt; 336        R/reclass_substance.R               reclass_substance   15     0</span></span>
@@ -405,87 +251,7 @@
 <span><span class="co">#&gt; 338        R/reclass_substance.R               reclass_substance   18     0</span></span>
 <span><span class="co">#&gt; 339        R/reclass_substance.R               reclass_substance   22     0</span></span>
 <span><span class="co">#&gt; 340        R/reclass_substance.R               reclass_substance   24     0</span></span>
-<span><span class="co">#&gt; 341               R/split_cols.R                      split_cols   21     0</span></span>
-<span><span class="co">#&gt; 342               R/split_cols.R                      split_cols   23     0</span></span>
-<span><span class="co">#&gt; 343               R/split_cols.R                      split_cols   25     0</span></span>
-<span><span class="co">#&gt; 344               R/split_cols.R                      split_cols   28     0</span></span>
-<span><span class="co">#&gt; 345               R/split_cols.R                      split_cols   31     0</span></span>
-<span><span class="co">#&gt; 346               R/split_cols.R                      split_cols   34     0</span></span>
-<span><span class="co">#&gt; 347               R/split_cols.R                      split_cols   35     0</span></span>
-<span><span class="co">#&gt; 348               R/split_cols.R                      split_cols   39     0</span></span>
-<span><span class="co">#&gt; 349               R/split_cols.R                      split_cols   42     0</span></span>
-<span><span class="co">#&gt; 350               R/split_cols.R                      split_cols   45     0</span></span>
-<span><span class="co">#&gt; 351               R/split_cols.R                      split_cols   48     0</span></span>
-<span><span class="co">#&gt; 352               R/split_cols.R                      split_cols   51     0</span></span>
-<span><span class="co">#&gt; 353              R/theme_ggp2g.R                     theme_ggp2g   29     0</span></span>
-<span><span class="co">#&gt; 354              R/theme_ggp2g.R                     theme_ggp2g   33     0</span></span>
-<span><span class="co">#&gt; 355              R/theme_ggp2g.R                     theme_ggp2g   35     0</span></span>
-<span><span class="co">#&gt; 356              R/theme_ggp2g.R                     theme_ggp2g   37     0</span></span>
-<span><span class="co">#&gt; 357              R/theme_ggp2g.R                     theme_ggp2g   38     0</span></span>
-<span><span class="co">#&gt; 358              R/theme_ggp2g.R                     theme_ggp2g   40     0</span></span>
-<span><span class="co">#&gt; 359              R/theme_ggp2g.R                     theme_ggp2g   41     0</span></span>
-<span><span class="co">#&gt; 360              R/theme_ggp2g.R                     theme_ggp2g   42     0</span></span>
-<span><span class="co">#&gt; 361              R/theme_ggp2g.R                     theme_ggp2g   43     0</span></span>
-<span><span class="co">#&gt; 362              R/theme_ggp2g.R                     theme_ggp2g   44     0</span></span>
-<span><span class="co">#&gt; 363              R/theme_ggp2g.R                     theme_ggp2g   45     0</span></span>
-<span><span class="co">#&gt; 364              R/theme_ggp2g.R                     theme_ggp2g   46     0</span></span>
-<span><span class="co">#&gt; 365              R/theme_ggp2g.R                     theme_ggp2g   49     0</span></span>
-<span><span class="co">#&gt; 366              R/theme_ggp2g.R                     theme_ggp2g   50     0</span></span>
-<span><span class="co">#&gt; 367              R/theme_ggp2g.R                     theme_ggp2g   52     0</span></span>
-<span><span class="co">#&gt; 368              R/theme_ggp2g.R                     theme_ggp2g   53     0</span></span>
-<span><span class="co">#&gt; 369              R/theme_ggp2g.R                     theme_ggp2g   54     0</span></span>
-<span><span class="co">#&gt; 370              R/theme_ggp2g.R                     theme_ggp2g   58     0</span></span>
-<span><span class="co">#&gt; 371              R/theme_ggp2g.R                     theme_ggp2g   59     0</span></span>
-<span><span class="co">#&gt; 372              R/theme_ggp2g.R                     theme_ggp2g   60     0</span></span>
-<span><span class="co">#&gt; 373              R/theme_ggp2g.R                     theme_ggp2g   61     0</span></span>
-<span><span class="co">#&gt; 374              R/theme_ggp2g.R                     theme_ggp2g   62     0</span></span>
-<span><span class="co">#&gt; 375              R/theme_ggp2g.R                     theme_ggp2g   63     0</span></span>
-<span><span class="co">#&gt; 376              R/theme_ggp2g.R                     theme_ggp2g   64     0</span></span>
-<span><span class="co">#&gt; 377              R/theme_ggp2g.R                     theme_ggp2g   67     0</span></span>
-<span><span class="co">#&gt; 378              R/theme_ggp2g.R                     theme_ggp2g   68     0</span></span>
-<span><span class="co">#&gt; 379              R/theme_ggp2g.R                     theme_ggp2g   70     0</span></span>
-<span><span class="co">#&gt; 380              R/theme_ggp2g.R                     theme_ggp2g   72     0</span></span>
-<span><span class="co">#&gt; 381              R/theme_ggp2g.R                     theme_ggp2g   73     0</span></span>
-<span><span class="co">#&gt; 382              R/theme_ggp2g.R                     theme_ggp2g   74     0</span></span>
-<span><span class="co">#&gt; 383              R/theme_ggp2g.R                     theme_ggp2g   79     0</span></span>
-<span><span class="co">#&gt; 384              R/theme_ggp2g.R                     theme_ggp2g   80     0</span></span>
-<span><span class="co">#&gt; 385              R/theme_ggp2g.R                     theme_ggp2g   81     0</span></span>
-<span><span class="co">#&gt; 386              R/theme_ggp2g.R                     theme_ggp2g   82     0</span></span>
-<span><span class="co">#&gt; 387              R/theme_ggp2g.R                     theme_ggp2g   83     0</span></span>
-<span><span class="co">#&gt; 388              R/theme_ggp2g.R                     theme_ggp2g   84     0</span></span>
-<span><span class="co">#&gt; 389              R/theme_ggp2g.R                     theme_ggp2g   88     0</span></span>
-<span><span class="co">#&gt; 390              R/theme_ggp2g.R                     theme_ggp2g   90     0</span></span>
-<span><span class="co">#&gt; 391              R/theme_ggp2g.R                     theme_ggp2g   91     0</span></span>
-<span><span class="co">#&gt; 392              R/theme_ggp2g.R                     theme_ggp2g   92     0</span></span>
-<span><span class="co">#&gt; 393              R/theme_ggp2g.R                     theme_ggp2g   93     0</span></span>
-<span><span class="co">#&gt; 394              R/theme_ggp2g.R                     theme_ggp2g   97     0</span></span>
-<span><span class="co">#&gt; 395              R/theme_ggp2g.R                     theme_ggp2g   98     0</span></span>
-<span><span class="co">#&gt; 396              R/theme_ggp2g.R                     theme_ggp2g   99     0</span></span>
-<span><span class="co">#&gt; 397              R/theme_ggp2g.R                     theme_ggp2g  100     0</span></span>
-<span><span class="co">#&gt; 398              R/theme_ggp2g.R                     theme_ggp2g  103     0</span></span>
-<span><span class="co">#&gt; 399              R/theme_ggp2g.R                     theme_ggp2g  104     0</span></span>
-<span><span class="co">#&gt; 400              R/theme_ggp2g.R                     theme_ggp2g  105     0</span></span>
-<span><span class="co">#&gt; 401              R/theme_ggp2g.R                     theme_ggp2g  106     0</span></span>
-<span><span class="co">#&gt; 402              R/theme_ggp2g.R                     theme_ggp2g  108     0</span></span>
-<span><span class="co">#&gt; 403              R/theme_ggp2g.R                     theme_ggp2g  110     0</span></span>
-<span><span class="co">#&gt; 404              R/theme_ggp2g.R                     theme_ggp2g  111     0</span></span>
-<span><span class="co">#&gt; 405              R/theme_ggp2g.R                     theme_ggp2g  112     0</span></span>
-<span><span class="co">#&gt; 406              R/theme_ggp2g.R                     theme_ggp2g  114     0</span></span>
-<span><span class="co">#&gt; 407              R/theme_ggp2g.R                     theme_ggp2g  119     0</span></span>
-<span><span class="co">#&gt; 408              R/theme_ggp2g.R                     theme_ggp2g  120     0</span></span>
-<span><span class="co">#&gt; 409              R/theme_ggp2g.R                     theme_ggp2g  128     0</span></span>
-<span><span class="co">#&gt; 410              R/theme_ggp2g.R                     theme_ggp2g  129     0</span></span>
-<span><span class="co">#&gt; 411              R/theme_ggp2g.R                     theme_ggp2g  131     0</span></span>
-<span><span class="co">#&gt; 412              R/theme_ggp2g.R                     theme_ggp2g  132     0</span></span>
-<span><span class="co">#&gt; 413              R/theme_ggp2g.R                     theme_ggp2g  133     0</span></span>
-<span><span class="co">#&gt; 414              R/theme_ggp2g.R                     theme_ggp2g  136     0</span></span>
-<span><span class="co">#&gt; 415              R/theme_ggp2g.R                     theme_ggp2g  139     0</span></span>
-<span><span class="co">#&gt; 416              R/theme_ggp2g.R                     theme_ggp2g  140     0</span></span>
-<span><span class="co">#&gt; 417              R/theme_ggp2g.R                     theme_ggp2g  142     0</span></span>
-<span><span class="co">#&gt; 418         R/verify_inst_path.R                verify_inst_path   12     0</span></span>
-<span><span class="co">#&gt; 419         R/verify_inst_path.R                verify_inst_path   15     0</span></span>
-<span><span class="co">#&gt; 420         R/verify_inst_path.R                verify_inst_path   16     0</span></span>
-<span><span class="co">#&gt; 421         R/verify_inst_path.R                verify_inst_path   20     0</span></span></code></pre></div>
+<span><span class="co">#&gt; 420         R/verify_inst_path.R                verify_inst_path   16     0</span></span></code></pre></div>
 </div>
 <p>Write the coverage as a markdown table:</p>
 <div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
@@ -498,7 +264,7 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Total</td>
-<td style="text-align: right;">17.58%</td>
+<td style="text-align: right;">79.33%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/add_match_col.R</td>
@@ -518,7 +284,7 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/clip_top_file.R</td>
-<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">88.89%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/create_word_boundary.R</td>
@@ -526,23 +292,23 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/dtstamp.R</td>
-<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">100.00%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/export_data.R</td>
-<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">95.45%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/export_extdata.R</td>
-<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">95.65%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/get_recent_file.R</td>
-<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">97.62%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/get_recent.R</td>
-<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">100.00%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/get_sanctions_data.R</td>
@@ -558,11 +324,11 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/pivot_term_long.R</td>
-<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">100.00%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/polite-scrape.R</td>
-<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">75.61%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/process_text.R</td>
@@ -574,15 +340,15 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/split_cols.R</td>
-<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">100.00%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/theme_ggp2g.R</td>
-<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">100.00%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/verify_inst_path.R</td>
-<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">75.00%</td>
 </tr>
 </tbody>
 </table>
@@ -911,7 +677,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/clip_top_file.R</td>
@@ -920,7 +686,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/clip_top_file.R</td>
@@ -929,7 +695,7 @@
 <td style="text-align: right;">17</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">csv</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/clip_top_file.R</td>
@@ -938,7 +704,7 @@
 <td style="text-align: right;">17</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">rds</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/clip_top_file.R</td>
@@ -947,7 +713,7 @@
 <td style="text-align: right;">17</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: left;">txt</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/clip_top_file.R</td>
@@ -956,7 +722,7 @@
 <td style="text-align: right;">17</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: left;">tsv</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/clip_top_file.R</td>
@@ -965,7 +731,7 @@
 <td style="text-align: right;">17</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: left;">dat</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/clip_top_file.R</td>
@@ -983,7 +749,7 @@
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/dtstamp.R</td>
@@ -992,7 +758,7 @@
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/dtstamp.R</td>
@@ -1001,7 +767,7 @@
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/dtstamp.R</td>
@@ -1010,7 +776,7 @@
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/dtstamp.R</td>
@@ -1019,7 +785,7 @@
 <td style="text-align: right;">12</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/dtstamp.R</td>
@@ -1028,7 +794,7 @@
 <td style="text-align: right;">12</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/export_data.R</td>
@@ -1037,7 +803,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/export_data.R</td>
@@ -1046,7 +812,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/export_data.R</td>
@@ -1055,7 +821,7 @@
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/export_data.R</td>
@@ -1064,7 +830,7 @@
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/export_data.R</td>
@@ -1073,7 +839,7 @@
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/export_data.R</td>
@@ -1082,7 +848,7 @@
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/export_data.R</td>
@@ -1091,7 +857,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/export_data.R</td>
@@ -1100,7 +866,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/export_data.R</td>
@@ -1109,7 +875,7 @@
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/export_data.R</td>
@@ -1118,7 +884,7 @@
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/export_data.R</td>
@@ -1127,7 +893,7 @@
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/export_data.R</td>
@@ -1136,7 +902,7 @@
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/export_data.R</td>
@@ -1154,7 +920,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/export_extdata.R</td>
@@ -1163,7 +929,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/export_extdata.R</td>
@@ -1172,7 +938,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/export_extdata.R</td>
@@ -1181,7 +947,7 @@
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/export_extdata.R</td>
@@ -1190,7 +956,7 @@
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/export_extdata.R</td>
@@ -1199,7 +965,7 @@
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/export_extdata.R</td>
@@ -1208,7 +974,7 @@
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/export_extdata.R</td>
@@ -1217,7 +983,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/export_extdata.R</td>
@@ -1226,7 +992,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/export_extdata.R</td>
@@ -1235,7 +1001,7 @@
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/export_extdata.R</td>
@@ -1244,7 +1010,7 @@
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/export_extdata.R</td>
@@ -1253,7 +1019,7 @@
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/export_extdata.R</td>
@@ -1262,7 +1028,7 @@
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/export_extdata.R</td>
@@ -1280,7 +1046,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/get_recent_file.R</td>
@@ -1289,7 +1055,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/get_recent_file.R</td>
@@ -1307,7 +1073,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/get_recent_file.R</td>
@@ -1316,7 +1082,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/get_recent_file.R</td>
@@ -1325,7 +1091,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/get_recent_file.R</td>
@@ -1334,7 +1100,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/get_recent_file.R</td>
@@ -1343,7 +1109,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/get_recent_file.R</td>
@@ -1352,7 +1118,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/get_recent_file.R</td>
@@ -1361,7 +1127,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/get_recent_file.R</td>
@@ -1370,7 +1136,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/get_recent.R</td>
@@ -1379,7 +1145,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/get_recent.R</td>
@@ -1388,7 +1154,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/get_recent.R</td>
@@ -1397,7 +1163,7 @@
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/get_recent.R</td>
@@ -1406,7 +1172,7 @@
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/get_sanctions_data.R</td>
@@ -1577,7 +1343,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/pivot_term_long.R</td>
@@ -1586,7 +1352,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/polite-scrape.R</td>
@@ -1595,7 +1361,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/polite-scrape.R</td>
@@ -1604,7 +1370,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/polite-scrape.R</td>
@@ -1622,7 +1388,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/polite-scrape.R</td>
@@ -1631,7 +1397,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/polite-scrape.R</td>
@@ -1640,7 +1406,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/polite-scrape.R</td>
@@ -1658,7 +1424,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/polite-scrape.R</td>
@@ -1685,7 +1451,7 @@
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/polite-scrape.R</td>
@@ -1694,7 +1460,7 @@
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/polite-scrape.R</td>
@@ -1712,7 +1478,7 @@
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/polite-scrape.R</td>
@@ -1721,7 +1487,7 @@
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R/polite-scrape.R</td>
@@ -1730,7 +1496,7 @@
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/polite-scrape.R</td>
@@ -1748,7 +1514,7 @@
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R/process_text.R</td>
@@ -1802,7 +1568,7 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
 </tr>
 </tbody>
 </table>

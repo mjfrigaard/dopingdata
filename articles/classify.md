@@ -130,10 +130,12 @@ substances <- dplyr::mutate(.data = tidy_sports,
   )
 substances |>
   dplyr::count(sanction_type, sort = TRUE)
-#>   sanction_type   n
-#> 1      analytic 557
-#> 2  non-analytic 159
 ```
+
+| sanction_type |   n |
+|:--------------|----:|
+| analytic      | 557 |
+| non-analytic  | 159 |
 
 Now I can filter `substances` to the `analytical` sanctions in
 `sanction_type`.
@@ -155,14 +157,14 @@ substance_type_examples <- substances |>
   dplyr::ungroup() |>
   dplyr::select(athlete, substance_reason, sanction_type, substance_cat)
 substance_type_examples
-#> # A tibble: 4 × 4
-#>   athlete               substance_reason             sanction_type substance_cat
-#>   <chr>                 <chr>                        <chr>         <chr>        
-#> 1 holloway, collin      bpc-157; tb-500              analytic      multiple     
-#> 2 foster, shea          roxadustat                   analytic      single       
-#> 3 anmaw mengesha, adane non-analytical: use (intrav… non-analytic  multiple     
-#> 4 hobbs, aleia          non-analytical: use (intrav… non-analytic  single
 ```
+
+| athlete | substance_reason | sanction_type | substance_cat |
+|:---|:---|:---|:---|
+| holloway, collin | bpc-157; tb-500 | analytic | multiple |
+| foster, shea | roxadustat | analytic | single |
+| anmaw mengesha, adane | non-analytical: use (intravenous infusion); tampering | non-analytic | multiple |
+| hobbs, aleia | non-analytical: use (intravenous infusion) | non-analytic | single |
 
 ### Substance category
 
@@ -182,14 +184,14 @@ dplyr::mutate(substance_type_examples,
     TRUE ~ NA_character_)) |>
   dplyr::count(substance_cat, substance_reason) |>
   tidyr::pivot_wider(names_from = substance_cat, values_from = n)
-#> # A tibble: 4 × 3
-#>   substance_reason                                      multiple single
-#>   <chr>                                                    <int>  <int>
-#> 1 bpc-157; tb-500                                              1     NA
-#> 2 non-analytical: use (intravenous infusion); tampering        1     NA
-#> 3 non-analytical: use (intravenous infusion)                  NA      1
-#> 4 roxadustat                                                  NA      1
 ```
+
+| substance_reason                                      | multiple | single |
+|:------------------------------------------------------|---------:|-------:|
+| bpc-157; tb-500                                       |        1 |     NA |
+| non-analytical: use (intravenous infusion); tampering |        1 |     NA |
+| non-analytical: use (intravenous infusion)            |       NA |      1 |
+| roxadustat                                            |       NA |      1 |
 
 The `substance_cat` identifier can be used to separate sanctions with
 multiple substance/reasons from sanctions with a single substance or
@@ -204,10 +206,12 @@ substances <- substances |>
     TRUE ~ NA_character_))
 substances |> 
   dplyr::count(substance_cat, sort = TRUE)
-#>   substance_cat   n
-#> 1        single 529
-#> 2      multiple 187
 ```
+
+| substance_cat |   n |
+|:--------------|----:|
+| single        | 529 |
+| multiple      | 187 |
 
 ## Single analytic substances
 
@@ -227,18 +231,20 @@ View the top ten single analytic substances:
 single_analytic_substances |> 
   dplyr::count(substance_reason, sort = TRUE) |> 
   head(10)
-#>                 substance_reason  n
-#> 1    androgenic anabolic steroid 46
-#> 2                   cannabinoids 46
-#> 3                       ostarine 40
-#> 4                     clomiphene 21
-#> 5                   testosterone 16
-#> 6                      meldonium 14
-#> 7  dehydroepiandrosterone (dhea) 11
-#> 8                 spironolactone 11
-#> 9                     stanozolol 11
-#> 10                   clenbuterol 10
 ```
+
+| substance_reason              |   n |
+|:------------------------------|----:|
+| androgenic anabolic steroid   |  46 |
+| cannabinoids                  |  46 |
+| ostarine                      |  40 |
+| clomiphene                    |  21 |
+| testosterone                  |  16 |
+| meldonium                     |  14 |
+| dehydroepiandrosterone (dhea) |  11 |
+| spironolactone                |  11 |
+| stanozolol                    |  11 |
+| clenbuterol                   |  10 |
 
 ## Multiple analytic substances
 
@@ -258,29 +264,20 @@ View the top ten multiple analytic substances:
 multiple_analytic_substances |> 
   dplyr::count(substance_reason, sort = TRUE) |> 
   head(10)
-#>                                                                           substance_reason
-#> 1                                                                       ostarine; lgd-4033
-#> 2                                                            clomiphene and its metabolite
-#> 3                                 androgenic anabolic steroid & 19-norandrosterone (19-na)
-#> 4                                                       benzoylecgonine and methylecgonine
-#> 5                                                               ostarine; lgd-4033; gw1516
-#> 6                                                                 stanozolol; drostanolone
-#> 7                                                     1-androstenedione and its metabolite
-#> 8                                                     1-testosterone and 1-androstenedione
-#> 9  19-norandrosterone (19-na), 19-noretiocholanolone, and drostanolone and its metabolites
-#> 10         19-norandrosterone (19-na), drostanolone and its metabolites, and epitrenbolone
-#>    n
-#> 1  4
-#> 2  3
-#> 3  2
-#> 4  2
-#> 5  2
-#> 6  2
-#> 7  1
-#> 8  1
-#> 9  1
-#> 10 1
 ```
+
+| substance_reason | n |
+|:---|---:|
+| ostarine; lgd-4033 | 4 |
+| clomiphene and its metabolite | 3 |
+| androgenic anabolic steroid & 19-norandrosterone (19-na) | 2 |
+| benzoylecgonine and methylecgonine | 2 |
+| ostarine; lgd-4033; gw1516 | 2 |
+| stanozolol; drostanolone | 2 |
+| 1-androstenedione and its metabolite | 1 |
+| 1-testosterone and 1-androstenedione | 1 |
+| 19-norandrosterone (19-na), 19-noretiocholanolone, and drostanolone and its metabolites | 1 |
+| 19-norandrosterone (19-na), drostanolone and its metabolites, and epitrenbolone | 1 |
 
 ### Tidying substances
 
@@ -311,14 +308,14 @@ dplyr::mutate(substance_type_examples,
     string = substance_reason,
     pattern = "[[:punct:]]")) |>
   dplyr::select(substance_reason, dplyr::last_col())
-#> # A tibble: 4 × 2
-#>   substance_reason                                      punct_match  
-#>   <chr>                                                 <chr>        
-#> 1 bpc-157; tb-500                                       -, ;, -      
-#> 2 roxadustat                                            NA           
-#> 3 non-analytical: use (intravenous infusion); tampering -, :, (, ), ;
-#> 4 non-analytical: use (intravenous infusion)            -, :, (, )
 ```
+
+| substance_reason                                      | punct_match   |
+|:------------------------------------------------------|:--------------|
+| bpc-157; tb-500                                       | -, ;, -       |
+| roxadustat                                            | NA            |
+| non-analytical: use (intravenous infusion); tampering | -, :, (, ), ; |
+| non-analytical: use (intravenous infusion)            | -, :, (, )    |
 
 > *The rows above are all matching correctly on the regular expression
 > pattern.*
@@ -343,21 +340,41 @@ dplyr::sample_n(multiple_analytic_substances, size = 10, replace = FALSE) |>
         sep = "; |;\t|\\t|, |;| and |and a |and | & | / ") |> 
     dplyr::mutate(substance_reason = trimws(substance_reason, "both")) |> 
     dplyr::select(athlete, substance_reason)
-#> # A tibble: 27 × 2
-#>    athlete            substance_reason           
-#>    <chr>              <chr>                      
-#>  1 pennington, raquel 7-keto-dhea                
-#>  2 pennington, raquel aod-9064                   
-#>  3 forrest, evan      boldenone                  
-#>  4 forrest, evan      drostanolone               
-#>  5 forrest, evan      methandienone              
-#>  6 forrest, evan      nandrolone                 
-#>  7 forrest, evan      testosterone               
-#>  8 frazier, daniel    androgenic anabolic steroid
-#>  9 frazier, daniel    clomiphene                 
-#> 10 dolidze, roman     clomiphene                 
-#> # ℹ 17 more rows
 ```
+
+| athlete                    | substance_reason                          |
+|:---------------------------|:------------------------------------------|
+| smolyakov, dmitry          | recombinant human erythropoietin (rhuepo) |
+| smolyakov, dmitry          | intact human chorionic gonadtrophin (hcg) |
+| dickey, duane              | phentermine                               |
+| dickey, duane              | boldenone                                 |
+| dickey, duane              | nandrolone                                |
+| acevedo-fuller, carlee     | higenamine                                |
+| acevedo-fuller, carlee     | 1,4-dimethylpentylamine                   |
+| cannetti, guido            | hydrochlorothiazide                       |
+| cannetti, guido            | chlorothiazide                            |
+| cannetti, guido            | ostarine                                  |
+| cannetti, guido            | stanozolol metabolites                    |
+| lewis-parry, chi           | drostanolone                              |
+| lewis-parry, chi           | stanozolol                                |
+| lewis-parry, chi           | dehydrochloromethyltestosterone (dhcmt)   |
+| lewis-parry, chi           | tampering                                 |
+| porfirio de araùjo, tayane | 19‐norandrosterone (19‐na)                |
+| porfirio de araùjo, tayane | 19-noretiocholanolone                     |
+| oprea, erin                | ostarine                                  |
+| oprea, erin                | lgd-4033                                  |
+| oprea, erin                | testosterone                              |
+| storie, logan              | ostarine                                  |
+| storie, logan              | lgd‐4033                                  |
+| storie, logan              | gw1516                                    |
+| forrest, evan              | boldenone                                 |
+| forrest, evan              | drostanolone                              |
+| forrest, evan              | methandienone                             |
+| forrest, evan              | nandrolone                                |
+| forrest, evan              | testosterone                              |
+| bond, michael              | ostarine                                  |
+| bond, michael              | rad140                                    |
+| bond, michael              | gw1516                                    |
 
 After confirming the pattern is working, the output will be stored in
 `tidy_multiple_substances`.
@@ -389,18 +406,20 @@ The top 10 tidy substances are below:
 tidy_substances |> 
   dplyr::count(substance_reason, sort = TRUE) |> 
   head(10)
-#>               substance_reason  n
-#> 1                     ostarine 68
-#> 2  androgenic anabolic steroid 60
-#> 3                 cannabinoids 48
-#> 4                   clomiphene 35
-#> 5                 testosterone 34
-#> 6                       gw1516 20
-#> 7          hydrochlorothiazide 17
-#> 8                   stanozolol 17
-#> 9                     lgd-4033 16
-#> 10                drostanolone 15
 ```
+
+| substance_reason            |   n |
+|:----------------------------|----:|
+| ostarine                    |  68 |
+| androgenic anabolic steroid |  60 |
+| cannabinoids                |  48 |
+| clomiphene                  |  35 |
+| testosterone                |  34 |
+| gw1516                      |  20 |
+| hydrochlorothiazide         |  17 |
+| stanozolol                  |  17 |
+| lgd-4033                    |  16 |
+| drostanolone                |  15 |
 
 ## classify_wada_substances()
 
@@ -424,22 +443,24 @@ classifications (stored in `dopingdata::wada_classes`):
 ``` r
 
 dopingdata::wada_classes
-#>                           Classification
-#> 1                     S1 ANABOLIC AGENTS
-#> 2     S2 PEP HORMONES/G FACTORS/MIMETICS
-#> 3                     S3 BETA-2 AGONISTS
-#> 4    S4 HORMONE AND METABOLIC MODULATORS
-#> 5            S5 DIURETICS/MASKING AGENTS
-#> 6                          S6 STIMULANTS
-#> 7                           S7 NARCOTICS
-#> 8                        S8 CANNABINOIDS
-#> 9                     S9 GLUCOCORTICOIDS
-#> 10              S0 UNAPPROVED SUBSTANCES
-#> 11              M1 MANIPULATION OF BLOOD
-#> 12 M2 CHEMICAL AND PHYSICAL MANIPULATION
-#> 13               M3 GENE AND CELL DOPING
-#> 14                      P1 BETA-BLOCKERS
 ```
+
+| Classification                        |
+|:--------------------------------------|
+| S1 ANABOLIC AGENTS                    |
+| S2 PEP HORMONES/G FACTORS/MIMETICS    |
+| S3 BETA-2 AGONISTS                    |
+| S4 HORMONE AND METABOLIC MODULATORS   |
+| S5 DIURETICS/MASKING AGENTS           |
+| S6 STIMULANTS                         |
+| S7 NARCOTICS                          |
+| S8 CANNABINOIDS                       |
+| S9 GLUCOCORTICOIDS                    |
+| S0 UNAPPROVED SUBSTANCES              |
+| M1 MANIPULATION OF BLOOD              |
+| M2 CHEMICAL AND PHYSICAL MANIPULATION |
+| M3 GENE AND CELL DOPING               |
+| P1 BETA-BLOCKERS                      |
 
 `dopingdata` stores vectors with each substance group in the WADA list
 (the `S1 ANABOLIC AGENTS` substances are below):
@@ -531,12 +552,14 @@ tidy_substances |>
       substance_group == "UNCLASSIFIED" & 
       substance_reason != "") |>
   dplyr::distinct(athlete, substance_reason)
-#>             athlete               substance_reason
-#> 1      foster, shea                     roxadustat
-#> 2      koech, jonah adverse passport finding (apf)
-#> 3 brinegar, michael adverse passport finding (apf)
-#> 4   rodriguez, yair         3 whereabouts failures
 ```
+
+| athlete           | substance_reason               |
+|:------------------|:-------------------------------|
+| foster, shea      | roxadustat                     |
+| koech, jonah      | adverse passport finding (apf) |
+| brinegar, michael | adverse passport finding (apf) |
+| rodriguez, yair   | 3 whereabouts failures         |
 
 The final unclassified substance is actually a result from a
 miss-classified sanction type (for `rodriguez, yair`).
@@ -546,9 +569,11 @@ miss-classified sanction type (for `rodriguez, yair`).
 tidy_substances |>
   dplyr::filter(athlete == "rodriguez, yair") |>
   dplyr::select(athlete, substance_reason, substance_group, sanction_type)
-#>           athlete       substance_reason substance_group sanction_type
-#> 1 rodriguez, yair 3 whereabouts failures    UNCLASSIFIED      analytic
 ```
+
+| athlete         | substance_reason       | substance_group | sanction_type |
+|:----------------|:-----------------------|:----------------|:--------------|
+| rodriguez, yair | 3 whereabouts failures | UNCLASSIFIED    | analytic      |
 
 For this particular athlete, 1) the `sanction_type` should be
 `non-analytic`, and 2) the `substance_group` should be missing
@@ -568,9 +593,11 @@ tidy_substances <- tidy_substances |>
 tidy_substances |>
   dplyr::filter(athlete == "rodriguez, yair") |>
   dplyr::select(athlete, substance_reason, substance_group, sanction_type)
-#>           athlete       substance_reason substance_group sanction_type
-#> 1 rodriguez, yair 3 whereabouts failures            <NA>  non-analytic
 ```
+
+| athlete         | substance_reason       | substance_group | sanction_type |
+|:----------------|:-----------------------|:----------------|:--------------|
+| rodriguez, yair | 3 whereabouts failures | NA              | non-analytic  |
 
 ### **UNCLASSIFIED** multiple substances
 
@@ -582,29 +609,31 @@ tidy_substances |>
       substance_group == "UNCLASSIFIED" & 
       substance_reason != "") |>
   dplyr::distinct(substance_reason)
-#>                                                       substance_reason
-#> 1                                  2a-methyl-5a-androstan-3a-ol-17-one
-#> 2                                                    d-methamphetamine
-#> 3                                                           arimistane
-#> 4                                                           torasemide
-#> 5                                                           possession
-#> 6                                                    use/attempted use
-#> 7                                            evading sample collection
-#> 8                                                                igf-1
-#> 9                                   human chorionic gonadotropin (hcg)
-#> 10                                                            aod-9064
-#> 11                                                                s-23
-#> 12                           intact human chorionic gonadtrophin (hcg)
-#> 13 thiazide metabolite 4-amino-6-chloro-1,3-benzenedisulfonamide (acb)
-#> 14                                                      methylecgonine
-#> 15                                                     propylhexadrine
-#> 16                                                 androstatrienedione
-#> 17                                             androst-(2,3)-en-17-one
-#> 18                                      non-anatlyical: administration
-#> 19                                                         trafficking
-#> 20                                 human chorionic gonadotrophin (hcg)
-#> 21                                violation of period of ineligibility
 ```
+
+| substance_reason                                                    |
+|:--------------------------------------------------------------------|
+| 2a-methyl-5a-androstan-3a-ol-17-one                                 |
+| d-methamphetamine                                                   |
+| arimistane                                                          |
+| torasemide                                                          |
+| possession                                                          |
+| use/attempted use                                                   |
+| evading sample collection                                           |
+| igf-1                                                               |
+| human chorionic gonadotropin (hcg)                                  |
+| aod-9064                                                            |
+| s-23                                                                |
+| intact human chorionic gonadtrophin (hcg)                           |
+| thiazide metabolite 4-amino-6-chloro-1,3-benzenedisulfonamide (acb) |
+| methylecgonine                                                      |
+| propylhexadrine                                                     |
+| androstatrienedione                                                 |
+| androst-(2,3)-en-17-one                                             |
+| non-anatlyical: administration                                      |
+| trafficking                                                         |
+| human chorionic gonadotrophin (hcg)                                 |
+| violation of period of ineligibility                                |
 
 ## Re-classifying substances
 
@@ -750,14 +779,16 @@ tidy_substances |>
       substance_group == "UNCLASSIFIED" & 
       substance_reason != "") |>
   dplyr::distinct(substance_reason) 
-#>                       substance_reason
-#> 1                           possession
-#> 2                    use/attempted use
-#> 3            evading sample collection
-#> 4       non-anatlyical: administration
-#> 5                          trafficking
-#> 6 violation of period of ineligibility
 ```
+
+| substance_reason                     |
+|:-------------------------------------|
+| possession                           |
+| use/attempted use                    |
+| evading sample collection            |
+| non-anatlyical: administration       |
+| trafficking                          |
+| violation of period of ineligibility |
 
 Changing the `sanction_type` classification to non-analytic requires
 missing (`NA_character_`) values for `substance_group`:
@@ -805,25 +836,25 @@ Findings](https://www.usada.org/spirit-of-sport/education/alphabet-soup-results-
 tidy_substances |> 
   dplyr::count(sanction_type, substance_group) |> 
   tidyr::pivot_wider(names_from = sanction_type, values_from = n)
-#> # A tibble: 15 × 3
-#>    substance_group                       analytic `non-analytic`
-#>    <chr>                                    <int>          <int>
-#>  1 M1 MANIPULATION OF BLOOD                     3             NA
-#>  2 M2 CHEMICAL AND PHYSICAL MANIPULATION        1             NA
-#>  3 P1 BETA-BLOCKERS                             2             NA
-#>  4 S0 UNAPPROVED SUBSTANCES                     3             NA
-#>  5 S1 ANABOLIC AGENTS                         380             NA
-#>  6 S2 PEP HORMONES/G FACTORS/MIMETICS          50             NA
-#>  7 S3 BETA-2 AGONISTS                          12             NA
-#>  8 S4 HORMONE AND METABOLIC MODULATORS        100             NA
-#>  9 S5 DIURETICS/MASKING AGENTS                 75             NA
-#> 10 S6 STIMULANTS                               79             NA
-#> 11 S7 NARCOTICS                                 2             NA
-#> 12 S8 CANNABINOIDS                             48             NA
-#> 13 S9 GLUCOCORTICOIDS                           6             NA
-#> 14 UNCLASSIFIED                                 1             NA
-#> 15 NA                                          NA              9
 ```
+
+| substance_group                       | analytic | non-analytic |
+|:--------------------------------------|---------:|-------------:|
+| M1 MANIPULATION OF BLOOD              |        3 |           NA |
+| M2 CHEMICAL AND PHYSICAL MANIPULATION |        1 |           NA |
+| P1 BETA-BLOCKERS                      |        2 |           NA |
+| S0 UNAPPROVED SUBSTANCES              |        3 |           NA |
+| S1 ANABOLIC AGENTS                    |      380 |           NA |
+| S2 PEP HORMONES/G FACTORS/MIMETICS    |       50 |           NA |
+| S3 BETA-2 AGONISTS                    |       12 |           NA |
+| S4 HORMONE AND METABOLIC MODULATORS   |      100 |           NA |
+| S5 DIURETICS/MASKING AGENTS           |       75 |           NA |
+| S6 STIMULANTS                         |       79 |           NA |
+| S7 NARCOTICS                          |        2 |           NA |
+| S8 CANNABINOIDS                       |       48 |           NA |
+| S9 GLUCOCORTICOIDS                    |        6 |           NA |
+| UNCLASSIFIED                          |        1 |           NA |
+| NA                                    |       NA |            9 |
 
 And the `non-analytic` sanctions are truly [Non-Analytical Anti-doping
 Rule
@@ -834,15 +865,15 @@ Violations](https://www.usada.org/spirit-of-sport/education/non-analytical-anti-
 dplyr::filter(tidy_substances, sanction_type == "non-analytic") |> 
   dplyr::count(substance_reason, substance_cat) |> 
   tidyr::pivot_wider(names_from = substance_cat, values_from = n)
-#> # A tibble: 8 × 3
-#>   substance_reason                     single multiple
-#>   <chr>                                 <int>    <int>
-#> 1 3 whereabouts failures                    1       NA
-#> 2 adverse passport finding (apf)            2       NA
-#> 3 evading sample collection                NA        1
-#> 4 non-anatlyical: administration           NA        1
-#> 5 possession                               NA        1
-#> 6 trafficking                              NA        1
-#> 7 use/attempted use                        NA        1
-#> 8 violation of period of ineligibility     NA        1
 ```
+
+| substance_reason                     | single | multiple |
+|:-------------------------------------|-------:|---------:|
+| 3 whereabouts failures               |      1 |       NA |
+| adverse passport finding (apf)       |      2 |       NA |
+| evading sample collection            |     NA |        1 |
+| non-anatlyical: administration       |     NA |        1 |
+| possession                           |     NA |        1 |
+| trafficking                          |     NA |        1 |
+| use/attempted use                    |     NA |        1 |
+| violation of period of ineligibility |     NA |        1 |

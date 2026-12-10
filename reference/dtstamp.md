@@ -29,9 +29,9 @@ polished date (or date and time) stamp
 dtstamp()
 #> [1] "2026-12-10"
 dtstamp(TRUE)
-#> [1] "2026-12-10-07222"
+#> [1] "2026-12-10-080822"
 dtstamp(FALSE, "r")
 #> [1] "2026-12-10_"
 dtstamp(TRUE, "l")
-#> [1] "_2026-12-10-07222"
+#> [1] "_2026-12-10-080822"
 ```

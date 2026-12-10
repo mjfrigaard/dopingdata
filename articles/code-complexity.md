@@ -13,12 +13,12 @@ report <- glockr::glockr_report("..")
 report
 #> <glockr_report> dopingdata (R pkg)
 #> Source:     21 files, 573 SLOC, 92% comments
-#> Tests:      test:code 0.97, 18/29 functions never named in tests
+#> Tests:      test:code 1.35, 6/29 functions never named in tests
 #> Complexity: 24.6 per 100 SLOC; top 20% of files hold 70%
 #> Hotspot:    classify_wada_substances.R (28)
 #> DRYness:    0.77
-#> Untested:   util_validate_cols, util_write_cache, util_read_cache, util_cache_is_stale, classify_wada_substances, export_extdata, clip_top_file, get_recent_file, dtstamp, split_cols, check_rtxt, guess_basename, pivot_term_long, get_recent, export_data, verify_inst_path, clean_dates, theme_ggp2g
-#> Flags:      untested functions
+#> Untested:   util_validate_cols, util_write_cache, util_read_cache, util_cache_is_stale, classify_wada_substances, clean_dates
+#> Flags:      none
 ```
 
 ## Metrics and thresholds
@@ -31,15 +31,15 @@ flag.
 | Source files | 21 |  |
 | Source lines of code | 573 |  |
 | Comment % | 92 | \< 15 |
-| Test:Code | 0.97 | \< 0.5 |
-| Untested functions | 18/29 | \> 30% |
+| Test:Code | 1.35 | \< 0.5 |
+| Untested functions | 6/29 | \> 30% |
 | Complexity per 100 SLOC | 24.6 |  |
 | Top 20% complexity share | 70% |  |
 | Most complex file | `classify_wada_substances.R` (28) | complexity \> 60 |
 | Files over 300 SLOC | 0 | \> 0 |
 | DRYness | 0.77 | \< 0.6 |
 
-Flags: untested functions.
+Flags: none.
 
 ## Most complex files
 
@@ -83,19 +83,7 @@ below.
 - `util_read_cache`
 - `util_cache_is_stale`
 - `classify_wada_substances`
-- `export_extdata`
-- `clip_top_file`
-- `get_recent_file`
-- `dtstamp`
-- `split_cols`
-- `check_rtxt`
-- `guess_basename`
-- `pivot_term_long`
-- `get_recent`
-- `export_data`
-- `verify_inst_path`
 - `clean_dates`
-- `theme_ggp2g`
 
 This list comes from a name match, not line coverage. See
 [`vignette("code-health")`](https://mjfrigaard.github.io/dopingdata/articles/code-health.md)

@@ -84,21 +84,84 @@ We can start by counting the `sport` column:
 
 usada_sports |> 
   dplyr::count(sport, sort = TRUE)
-#> # A tibble: 74 × 2
-#>    sport                          n
-#>    <chr>                      <int>
-#>  1 mixed martial arts           153
-#>  2 weightlifting                143
-#>  3 cycling                      100
-#>  4 track and field               99
-#>  5 brazilian jiu-jitsu           23
-#>  6 triathlon                     17
-#>  7 swimming                      15
-#>  8 wrestling                     11
-#>  9 paralympic track and field    10
-#> 10 powerlifting                   7
-#> # ℹ 64 more rows
 ```
+
+| sport                                             |   n |
+|:--------------------------------------------------|----:|
+| mixed martial arts                                | 153 |
+| weightlifting                                     | 143 |
+| cycling                                           | 100 |
+| track and field                                   |  99 |
+| brazilian jiu-jitsu                               |  23 |
+| triathlon                                         |  17 |
+| swimming                                          |  15 |
+| wrestling                                         |  11 |
+| paralympic track and field                        |  10 |
+| powerlifting                                      |   7 |
+| boxing                                            |   6 |
+| cycling - athlete support personnel               |   6 |
+| para track and field                              |   6 |
+| track and field - athlete support personnel       |   6 |
+| bobsled                                           |   5 |
+| taekwondo                                         |   5 |
+| archery                                           |   4 |
+| ice hockey                                        |   4 |
+| paralympic cycling                                |   4 |
+| paralympic judo                                   |   4 |
+| bobsled and skeleton                              |   3 |
+| gymnastics                                        |   3 |
+| karate                                            |   3 |
+| paralympic snowboarding                           |   3 |
+| rugby                                             |   3 |
+| snowboarding                                      |   3 |
+| track & field                                     |   3 |
+| basketball                                        |   2 |
+| boccia                                            |   2 |
+| cycling, triathlon                                |   2 |
+| field hockey                                      |   2 |
+| paralympic basketball                             |   2 |
+| racquetball                                       |   2 |
+| skiing                                            |   2 |
+| speedskating                                      |   2 |
+| team handball                                     |   2 |
+| volleyball                                        |   2 |
+| artistic swimming                                 |   1 |
+| baseball                                          |   1 |
+| bobsled and skeleton, track and field             |   1 |
+| brazilian jiu-jitsu - athlete support personnel   |   1 |
+| canoe                                             |   1 |
+| cycling, weightlifting                            |   1 |
+| equestrian                                        |   1 |
+| judo                                              |   1 |
+| luge                                              |   1 |
+| para alpine skiing                                |   1 |
+| para cycling                                      |   1 |
+| para fencing                                      |   1 |
+| para judo                                         |   1 |
+| para shooting                                     |   1 |
+| para swimming                                     |   1 |
+| paralympic alpine skiing                          |   1 |
+| paralympic archery                                |   1 |
+| paralympic curling                                |   1 |
+| paralympic taekwondo                              |   1 |
+| paralympic track and field, paralympic volleyball |   1 |
+| paralympic triathlon                              |   1 |
+| pentathlon                                        |   1 |
+| roller sports                                     |   1 |
+| rowing                                            |   1 |
+| skateboarding                                     |   1 |
+| skiing and snowboarding                           |   1 |
+| soccer                                            |   1 |
+| softball                                          |   1 |
+| squash                                            |   1 |
+| table tennis                                      |   1 |
+| tennis                                            |   1 |
+| ultra triathlon                                   |   1 |
+| waterskiing                                       |   1 |
+| weightlifting - athlete support personnel         |   1 |
+| wheelchair basketball                             |   1 |
+| wheelchair rugby                                  |   1 |
+| wheelchair tennis                                 |   1 |
 
 ### Support personnel
 
@@ -118,14 +181,14 @@ usada_sports |>
   dplyr::filter(stringr::str_detect(sport, "support personnel")) |> 
   dplyr::count(sport, support_personnel) |> 
   tidyr::pivot_wider(names_from = support_personnel, values_from = n)
-#> # A tibble: 4 × 2
-#>   sport                                           `TRUE`
-#>   <chr>                                            <int>
-#> 1 brazilian jiu-jitsu - athlete support personnel      1
-#> 2 cycling - athlete support personnel                  6
-#> 3 track and field - athlete support personnel          6
-#> 4 weightlifting - athlete support personnel            1
 ```
+
+| sport                                           | TRUE |
+|:------------------------------------------------|-----:|
+| brazilian jiu-jitsu - athlete support personnel |    1 |
+| cycling - athlete support personnel             |    6 |
+| track and field - athlete support personnel     |    6 |
+| weightlifting - athlete support personnel       |    1 |
 
 ### ‘track and field’ or ‘track & field’
 
@@ -143,16 +206,16 @@ usada_sports |>
   dplyr::filter(stringr::str_detect(sport, "track")) |> 
   dplyr::count(sport, support_personnel) |> 
   tidyr::pivot_wider(names_from = support_personnel, values_from = n)
-#> # A tibble: 6 × 3
-#>   sport                                           `FALSE` `TRUE`
-#>   <chr>                                             <int>  <int>
-#> 1 bobsled and skeleton, track & field                   1     NA
-#> 2 para track & field                                    6     NA
-#> 3 paralympic track & field                             10     NA
-#> 4 paralympic track & field, paralympic volleyball       1     NA
-#> 5 track & field                                       102     NA
-#> 6 track & field - athlete support personnel            NA      6
 ```
+
+| sport                                           | FALSE | TRUE |
+|:------------------------------------------------|------:|-----:|
+| bobsled and skeleton, track & field             |     1 |   NA |
+| para track & field                              |     6 |   NA |
+| paralympic track & field                        |    10 |   NA |
+| paralympic track & field, paralympic volleyball |     1 |   NA |
+| track & field                                   |   102 |   NA |
+| track & field - athlete support personnel       |    NA |    6 |
 
 ### Spelling
 
@@ -169,12 +232,12 @@ usada_sports <- dplyr::mutate(usada_sports,
 usada_sports |> 
   dplyr::filter(stringr::str_detect(sport, "jitsu")) |> 
   dplyr::count(sport, sort = TRUE)
-#> # A tibble: 2 × 2
-#>   sport                                               n
-#>   <chr>                                           <int>
-#> 1 brazilian jiu-jitsu                                23
-#> 2 brazilian jiu-jitsu - athlete support personnel     1
 ```
+
+| sport                                           |   n |
+|:------------------------------------------------|----:|
+| brazilian jiu-jitsu                             |  23 |
+| brazilian jiu-jitsu - athlete support personnel |   1 |
 
 ### ‘paralympic’
 
@@ -192,28 +255,28 @@ usada_sports |>
   dplyr::filter(stringr::str_detect(sport, "paralympic|para")) |> 
   dplyr::count(paralympic, sport) |> 
   tidyr::pivot_wider(names_from = paralympic, values_from = n)
-#> # A tibble: 18 × 2
-#>    sport                                           `TRUE`
-#>    <chr>                                            <int>
-#>  1 para alpine skiing                                   1
-#>  2 para cycling                                         1
-#>  3 para fencing                                         1
-#>  4 para judo                                            1
-#>  5 para shooting                                        1
-#>  6 para swimming                                        1
-#>  7 para track & field                                   6
-#>  8 paralympic alpine skiing                             1
-#>  9 paralympic archery                                   1
-#> 10 paralympic basketball                                2
-#> 11 paralympic curling                                   1
-#> 12 paralympic cycling                                   4
-#> 13 paralympic judo                                      4
-#> 14 paralympic snowboarding                              3
-#> 15 paralympic taekwondo                                 1
-#> 16 paralympic track & field                            10
-#> 17 paralympic track & field, paralympic volleyball      1
-#> 18 paralympic triathlon                                 1
 ```
+
+| sport                                           | TRUE |
+|:------------------------------------------------|-----:|
+| para alpine skiing                              |    1 |
+| para cycling                                    |    1 |
+| para fencing                                    |    1 |
+| para judo                                       |    1 |
+| para shooting                                   |    1 |
+| para swimming                                   |    1 |
+| para track & field                              |    6 |
+| paralympic alpine skiing                        |    1 |
+| paralympic archery                              |    1 |
+| paralympic basketball                           |    2 |
+| paralympic curling                              |    1 |
+| paralympic cycling                              |    4 |
+| paralympic judo                                 |    4 |
+| paralympic snowboarding                         |    3 |
+| paralympic taekwondo                            |    1 |
+| paralympic track & field                        |   10 |
+| paralympic track & field, paralympic volleyball |    1 |
+| paralympic triathlon                            |    1 |
 
 ### Multiple sports
 
@@ -232,16 +295,16 @@ usada_sports |>
   dplyr::filter(stringr::str_detect(sport, "and |, ")) |> 
   dplyr::count(multiple_sports, sport) |> 
   tidyr::pivot_wider(names_from = multiple_sports, values_from = n)
-#> # A tibble: 6 × 2
-#>   sport                                           `TRUE`
-#>   <chr>                                            <int>
-#> 1 bobsled and skeleton                                 3
-#> 2 bobsled and skeleton, track & field                  1
-#> 3 cycling, triathlon                                   2
-#> 4 cycling, weightlifting                               1
-#> 5 paralympic track & field, paralympic volleyball      1
-#> 6 skiing and snowboarding                              1
 ```
+
+| sport                                           | TRUE |
+|:------------------------------------------------|-----:|
+| bobsled and skeleton                            |    3 |
+| bobsled and skeleton, track & field             |    1 |
+| cycling, triathlon                              |    2 |
+| cycling, weightlifting                          |    1 |
+| paralympic track & field, paralympic volleyball |    1 |
+| skiing and snowboarding                         |    1 |
 
 ### Tidy
 
@@ -358,16 +421,16 @@ Verify there aren’t any duplicates (again).
 tidy_sports |> 
   dplyr::count(athlete, sanction_date, sport) |> 
   dplyr::filter(n > 1)
-#> # A tibble: 6 × 4
-#>   athlete       sanction_date sport                        n
-#>   <chr>         <date>        <chr>                    <int>
-#> 1 *name removed NA            mixed martial arts           6
-#> 2 *name removed NA            paralympic track & field     2
-#> 3 *name removed NA            swimming                     4
-#> 4 *name removed NA            track & field                9
-#> 5 *name removed NA            volleyball                   2
-#> 6 *name removed NA            weightlifting                3
 ```
+
+| athlete        | sanction_date | sport                    |   n |
+|:---------------|:--------------|:-------------------------|----:|
+| \*name removed | NA            | mixed martial arts       |   6 |
+| \*name removed | NA            | paralympic track & field |   2 |
+| \*name removed | NA            | swimming                 |   4 |
+| \*name removed | NA            | track & field            |   9 |
+| \*name removed | NA            | volleyball               |   2 |
+| \*name removed | NA            | weightlifting            |   3 |
 
 We can see the multi-sport athletes are listed in `tidy_sports` (but
 with one sport per row):
@@ -377,26 +440,26 @@ with one sport per row):
 tidy_sports |> 
     dplyr::filter(multiple_sports == TRUE) |> 
     dplyr::select(athlete, sport)
-#> # A tibble: 19 × 2
-#>    athlete                       sport                   
-#>    <chr>                         <chr>                   
-#>  1 "allison, kyler"              bobsled                 
-#>  2 "allison, kyler"              skeleton                
-#>  3 "blandford, jenna"            cycling                 
-#>  4 "blandford, jenna"            triathlon               
-#>  5 "cruse, j.c."                 bobsled                 
-#>  6 "cruse, j.c."                 skeleton                
-#>  7 "schrodt, patrick \"dillon\"" bobsled                 
-#>  8 "schrodt, patrick \"dillon\"" skeleton                
-#>  9 "green, roderick"             paralympic track & field
-#> 10 "green, roderick"             paralympic volleyball   
-#> 11 "denney phillips, jessica"    cycling                 
-#> 12 "denney phillips, jessica"    weightlifting           
-#> 13 "flanagan, tyler"             skiing                  
-#> 14 "flanagan, tyler"             snowboarding            
-#> 15 "hamilton, tyler"             cycling                 
-#> 16 "hamilton, tyler"             triathlon               
-#> 17 "bailey, ryan"                bobsled                 
-#> 18 "bailey, ryan"                skeleton                
-#> 19 "bailey, ryan"                track & field
 ```
+
+| athlete                   | sport                    |
+|:--------------------------|:-------------------------|
+| allison, kyler            | bobsled                  |
+| allison, kyler            | skeleton                 |
+| blandford, jenna          | cycling                  |
+| blandford, jenna          | triathlon                |
+| cruse, j.c.               | bobsled                  |
+| cruse, j.c.               | skeleton                 |
+| schrodt, patrick “dillon” | bobsled                  |
+| schrodt, patrick “dillon” | skeleton                 |
+| green, roderick           | paralympic track & field |
+| green, roderick           | paralympic volleyball    |
+| denney phillips, jessica  | cycling                  |
+| denney phillips, jessica  | weightlifting            |
+| flanagan, tyler           | skiing                   |
+| flanagan, tyler           | snowboarding             |
+| hamilton, tyler           | cycling                  |
+| hamilton, tyler           | triathlon                |
+| bailey, ryan              | bobsled                  |
+| bailey, ryan              | skeleton                 |
+| bailey, ryan              | track & field            |

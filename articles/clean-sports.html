@@ -12,7 +12,9 @@
 <link href="../deps/IBM_Plex_Sans_Condensed-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="clean-sports">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="clean-sports_files/libs/quarto-html/popper.min.js"></script><script src="clean-sports_files/libs/quarto-html/tippy.umd.min.js"></script><link href="clean-sports_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="clean-sports_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="clean-sports">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -69,38 +71,46 @@
 
 
   </div>
-</nav><div class="container template-article">
-
-
-
-
+</nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>clean-sports</h1>
-            
-      
 
-      <div class="d-none name"><code>clean-sports.Rmd</code></div>
+
+
+
+
+      <div class="d-none name"><code></code></div>
     </div>
 
-    
-    
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+
+
+
+
+
+    <div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mjfrigaard.github.io/dopingdata/">dopingdata</a></span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="st">"pak"</span> <span class="op"><a href="../reference/nin.html">%nin%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">loadedNamespaces</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"pak"</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span><span class="va">pkgs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dplyr"</span>, <span class="st">"stringr"</span>, <span class="st">"tidyr"</span>, <span class="st">"forcats"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="va">pkgs</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://stringr.tidyverse.org" class="external-link">stringr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyr.tidyverse.org" class="external-link">tidyr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://forcats.tidyverse.org/" class="external-link">forcats</a></span><span class="op">)</span></span></code></pre></div>
+</div>
 <p>Reproducing the <code>usada_dates</code> dataset from the <a href="clean-dates.html">“Cleaning dates”</a> article:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">usada_raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_sanctions_data.html">get_sanctions_data</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">usada</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/process_text.html">process_text</a></span><span class="op">(</span>raw_data <span class="op">=</span> <span class="va">usada_raw</span><span class="op">)</span></span>
 <span></span>
@@ -128,16 +138,12 @@
 <span><span class="co">#&gt;  $ sanction_terms    : chr  "2-year suspension; loss of results" "4-year suspension; loss of results" "1-year suspension; loss of results" "3-year suspension; loss of results" ...</span></span>
 <span><span class="co">#&gt;  $ sanction_announced: chr  "12/07/2026" "10/30/2026" "09/24/2026" "09/21/2026" ...</span></span>
 <span><span class="co">#&gt;  $ sanction_date     : Date, format: "2026-12-07" "2026-10-30" ...</span></span></code></pre></div>
-<div class="section level2">
-<h2 id="sports">Sports<a class="anchor" aria-label="anchor" href="#sports"></a>
+</div>
+<section class="level2"><h2 id="sports">Sports<a class="anchor" aria-label="anchor" href="#sports"></a>
 </h2>
-<p>To wrangle the sports, I’ll use packages and functions from the
-<code>tidyverse</code> (<code>dplyr</code>, <code>stringr</code>,
-<code>tidyr</code>, etc.), but I also provide the base R alternatives
-(wherever possible). <code>tidyverse</code> functions will return a
-<code>tibble</code> (not a <code>data.frame</code>), which prints fewer
-rows to the console.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<p>To wrangle the sports, I’ll use packages and functions from the <code>tidyverse</code> (<code>dplyr</code>, <code>stringr</code>, <code>tidyr</code>, etc.), but I also provide the base R alternatives (wherever possible). <code>tidyverse</code> functions will return a <code>tibble</code> (not a <code>data.frame</code>), which prints fewer rows to the console.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">usada_sports</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html" class="external-link">as_tibble</a></span><span class="op">(</span><span class="va">usada_dates</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">usada_sports</span><span class="op">)</span></span>
 <span><span class="co">#&gt; tibble [706 × 6] (S3: tbl_df/tbl/data.frame)</span></span>
@@ -147,31 +153,326 @@ rows to the console.</p>
 <span><span class="co">#&gt;  $ sanction_terms    : chr [1:706] "2-year suspension; loss of results" "4-year suspension; loss of results" "1-year suspension; loss of results" "3-year suspension; loss of results" ...</span></span>
 <span><span class="co">#&gt;  $ sanction_announced: chr [1:706] "12/07/2026" "10/30/2026" "09/24/2026" "09/21/2026" ...</span></span>
 <span><span class="co">#&gt;  $ sanction_date     : Date[1:706], format: "2026-12-07" "2026-10-30" ...</span></span></code></pre></div>
+</div>
 <p>We can start by counting the <code>sport</code> column:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">usada_sports</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">sport</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 74 × 2</span></span></span>
-<span><span class="co">#&gt;    sport                          n</span></span>
-<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> mixed martial arts           153</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> weightlifting                143</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> cycling                      100</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> track and field               99</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> brazilian jiu-jitsu           23</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> triathlon                     17</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> swimming                      15</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> wrestling                     11</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> paralympic track and field    10</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> powerlifting                   7</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 64 more rows</span></span></span></code></pre></div>
-<div class="section level3">
-<h3 id="support-personnel">Support personnel<a class="anchor" aria-label="anchor" href="#support-personnel"></a>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">sport</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="table caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">sport</th>
+<th style="text-align: right;">n</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">mixed martial arts</td>
+<td style="text-align: right;">153</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">weightlifting</td>
+<td style="text-align: right;">143</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cycling</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">track and field</td>
+<td style="text-align: right;">99</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">brazilian jiu-jitsu</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">triathlon</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">swimming</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">wrestling</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">paralympic track and field</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">powerlifting</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">boxing</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cycling - athlete support personnel</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">para track and field</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">track and field - athlete support personnel</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">bobsled</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">taekwondo</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">archery</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ice hockey</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">paralympic cycling</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">paralympic judo</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">bobsled and skeleton</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">gymnastics</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">karate</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">paralympic snowboarding</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">rugby</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">snowboarding</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">track &amp; field</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">basketball</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">boccia</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cycling, triathlon</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">field hockey</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">paralympic basketball</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">racquetball</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">skiing</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">speedskating</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">team handball</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">volleyball</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">artistic swimming</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">baseball</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">bobsled and skeleton, track and field</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">brazilian jiu-jitsu - athlete support personnel</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">canoe</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cycling, weightlifting</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">equestrian</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">judo</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">luge</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">para alpine skiing</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">para cycling</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">para fencing</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">para judo</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">para shooting</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">para swimming</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">paralympic alpine skiing</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">paralympic archery</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">paralympic curling</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">paralympic taekwondo</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">paralympic track and field, paralympic volleyball</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">paralympic triathlon</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pentathlon</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">roller sports</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">rowing</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">skateboarding</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">skiing and snowboarding</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">soccer</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">softball</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">squash</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">table tennis</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">tennis</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ultra triathlon</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">waterskiing</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">weightlifting - athlete support personnel</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">wheelchair basketball</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">wheelchair rugby</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">wheelchair tennis</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<section class="level3"><h3 id="support-personnel">Support personnel<a class="anchor" aria-label="anchor" href="#support-personnel"></a>
 </h3>
-<p>Some of the sports aren’t sports–they’re
-<code>athlete support personnel</code>. These need a
-<code>support_personnel</code> identifier.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<p>Some of the sports aren’t sports–they’re <code>athlete support personnel</code>. These need a <code>support_personnel</code> identifier.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">usada_sports</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="va">usada_sports</span>, </span>
 <span>  <span class="co"># support_personnel</span></span>
 <span>  support_personnel <span class="op">=</span> </span>
@@ -182,22 +483,41 @@ rows to the console.</p>
 <span><span class="va">usada_sports</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu">stringr</span><span class="fu">::</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html" class="external-link">str_detect</a></span><span class="op">(</span><span class="va">sport</span>, <span class="st">"support personnel"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">sport</span>, <span class="va">support_personnel</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">support_personnel</span>, values_from <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 2</span></span></span>
-<span><span class="co">#&gt;   sport                                           `TRUE`</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                            <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> brazilian jiu-jitsu - athlete support personnel      1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> cycling - athlete support personnel                  6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> track and field - athlete support personnel          6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> weightlifting - athlete support personnel            1</span></span></code></pre></div>
+<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">support_personnel</span>, values_from <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="table caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">sport</th>
+<th style="text-align: right;">TRUE</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">brazilian jiu-jitsu - athlete support personnel</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cycling - athlete support personnel</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">track and field - athlete support personnel</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">weightlifting - athlete support personnel</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div class="section level3">
-<h3 id="track-and-field-or-track-field">‘track and field’ or ‘track &amp; field’<a class="anchor" aria-label="anchor" href="#track-and-field-or-track-field"></a>
+</div>
+</div>
+</section><section class="level3"><h3 id="track-and-field-or-track-field">‘track and field’ or ‘track &amp; field’<a class="anchor" aria-label="anchor" href="#track-and-field-or-track-field"></a>
 </h3>
-<p>Convert sports like <code>track &amp; field</code> to
-<code>track and field</code> to help determine which athletes/support
-personnel are involved in multiple sports.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<p>Convert sports like <code>track &amp; field</code> to <code>track and field</code> to help determine which athletes/support personnel are involved in multiple sports.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">usada_sports</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="va">usada_sports</span>,</span>
 <span>  <span class="co"># track &amp; field</span></span>
 <span>  sport <span class="op">=</span> <span class="fu">stringr</span><span class="fu">::</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_replace.html" class="external-link">str_replace_all</a></span><span class="op">(</span><span class="va">sport</span>, <span class="st">'track and field'</span>, <span class="st">'track &amp; field'</span><span class="op">)</span><span class="op">)</span></span>
@@ -205,23 +525,56 @@ personnel are involved in multiple sports.</p>
 <span><span class="va">usada_sports</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu">stringr</span><span class="fu">::</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html" class="external-link">str_detect</a></span><span class="op">(</span><span class="va">sport</span>, <span class="st">"track"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">sport</span>, <span class="va">support_personnel</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">support_personnel</span>, values_from <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 3</span></span></span>
-<span><span class="co">#&gt;   sport                                           `FALSE` `TRUE`</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                             <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> bobsled and skeleton, track &amp; field                   1     <span style="color: #BB0000;">NA</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> para track &amp; field                                    6     <span style="color: #BB0000;">NA</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> paralympic track &amp; field                             10     <span style="color: #BB0000;">NA</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> paralympic track &amp; field, paralympic volleyball       1     <span style="color: #BB0000;">NA</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> track &amp; field                                       102     <span style="color: #BB0000;">NA</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> track &amp; field - athlete support personnel            <span style="color: #BB0000;">NA</span>      6</span></span></code></pre></div>
+<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">support_personnel</span>, values_from <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="table caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">sport</th>
+<th style="text-align: right;">FALSE</th>
+<th style="text-align: right;">TRUE</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">bobsled and skeleton, track &amp; field</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">para track &amp; field</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">paralympic track &amp; field</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">paralympic track &amp; field, paralympic volleyball</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">track &amp; field</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">track &amp; field - athlete support personnel</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div class="section level3">
-<h3 id="spelling">Spelling<a class="anchor" aria-label="anchor" href="#spelling"></a>
+</div>
+</div>
+</section><section class="level3"><h3 id="spelling">Spelling<a class="anchor" aria-label="anchor" href="#spelling"></a>
 </h3>
-<p>The incorrect spelling for <code>brazilian jiu-jitsu</code>
-(<code>brazillian jiu-jitsu</code>) is corrected below.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<p>The incorrect spelling for <code>brazilian jiu-jitsu</code> (<code>brazillian jiu-jitsu</code>) is corrected below.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">usada_sports</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="va">usada_sports</span>, </span>
 <span>  <span class="co"># brazilian jiu-jitsu</span></span>
 <span>  sport <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span></span>
@@ -229,18 +582,33 @@ personnel are involved in multiple sports.</p>
 <span>    <span class="cn">TRUE</span> <span class="op">~</span> <span class="va">sport</span><span class="op">)</span><span class="op">)</span> </span>
 <span><span class="va">usada_sports</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu">stringr</span><span class="fu">::</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html" class="external-link">str_detect</a></span><span class="op">(</span><span class="va">sport</span>, <span class="st">"jitsu"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">sport</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 2</span></span></span>
-<span><span class="co">#&gt;   sport                                               n</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> brazilian jiu-jitsu                                23</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> brazilian jiu-jitsu - athlete support personnel     1</span></span></code></pre></div>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">sport</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="table caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">sport</th>
+<th style="text-align: right;">n</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">brazilian jiu-jitsu</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">brazilian jiu-jitsu - athlete support personnel</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div class="section level3">
-<h3 id="paralympic">‘paralympic’<a class="anchor" aria-label="anchor" href="#paralympic"></a>
+</div>
+</div>
+</section><section class="level3"><h3 id="paralympic">‘paralympic’<a class="anchor" aria-label="anchor" href="#paralympic"></a>
 </h3>
 <p>An identifier for paralympic sports: <code>paralympic</code>.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">usada_sports</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="va">usada_sports</span>, </span>
 <span>  <span class="co"># paralympic</span></span>
 <span>  paralympic <span class="op">=</span> </span>
@@ -250,35 +618,97 @@ personnel are involved in multiple sports.</p>
 <span><span class="va">usada_sports</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu">stringr</span><span class="fu">::</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html" class="external-link">str_detect</a></span><span class="op">(</span><span class="va">sport</span>, <span class="st">"paralympic|para"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">paralympic</span>, <span class="va">sport</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">paralympic</span>, values_from <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 18 × 2</span></span></span>
-<span><span class="co">#&gt;    sport                                           `TRUE`</span></span>
-<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                            <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> para alpine skiing                                   1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> para cycling                                         1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> para fencing                                         1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> para judo                                            1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> para shooting                                        1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> para swimming                                        1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> para track &amp; field                                   6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> paralympic alpine skiing                             1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> paralympic archery                                   1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> paralympic basketball                                2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> paralympic curling                                   1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> paralympic cycling                                   4</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> paralympic judo                                      4</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span> paralympic snowboarding                              3</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">15</span> paralympic taekwondo                                 1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">16</span> paralympic track &amp; field                            10</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">17</span> paralympic track &amp; field, paralympic volleyball      1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">18</span> paralympic triathlon                                 1</span></span></code></pre></div>
+<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">paralympic</span>, values_from <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="table caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">sport</th>
+<th style="text-align: right;">TRUE</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">para alpine skiing</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">para cycling</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">para fencing</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">para judo</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">para shooting</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">para swimming</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">para track &amp; field</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">paralympic alpine skiing</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">paralympic archery</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">paralympic basketball</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">paralympic curling</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">paralympic cycling</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">paralympic judo</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">paralympic snowboarding</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">paralympic taekwondo</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">paralympic track &amp; field</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">paralympic track &amp; field, paralympic volleyball</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">paralympic triathlon</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div class="section level3">
-<h3 id="multiple-sports">Multiple sports<a class="anchor" aria-label="anchor" href="#multiple-sports"></a>
+</div>
+</div>
+</section><section class="level3"><h3 id="multiple-sports">Multiple sports<a class="anchor" aria-label="anchor" href="#multiple-sports"></a>
 </h3>
-<p>Identify the multiple sports using <code>and</code> and
-<code>,</code> in a regular expression.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<p>Identify the multiple sports using <code>and</code> and <code>,</code> in a regular expression.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">usada_sports</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="va">usada_sports</span>, </span>
 <span>  <span class="co"># multiple_sports</span></span>
 <span>  multiple_sports <span class="op">=</span> </span>
@@ -288,24 +718,49 @@ personnel are involved in multiple sports.</p>
 <span><span class="va">usada_sports</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu">stringr</span><span class="fu">::</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html" class="external-link">str_detect</a></span><span class="op">(</span><span class="va">sport</span>, <span class="st">"and |, "</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">multiple_sports</span>, <span class="va">sport</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">multiple_sports</span>, values_from <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 2</span></span></span>
-<span><span class="co">#&gt;   sport                                           `TRUE`</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                            <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> bobsled and skeleton                                 3</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> bobsled and skeleton, track &amp; field                  1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> cycling, triathlon                                   2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> cycling, weightlifting                               1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> paralympic track &amp; field, paralympic volleyball      1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> skiing and snowboarding                              1</span></span></code></pre></div>
+<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">multiple_sports</span>, values_from <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="table caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">sport</th>
+<th style="text-align: right;">TRUE</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">bobsled and skeleton</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">bobsled and skeleton, track &amp; field</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cycling, triathlon</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cycling, weightlifting</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">paralympic track &amp; field, paralympic volleyball</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">skiing and snowboarding</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div class="section level3">
-<h3 id="tidy">Tidy<a class="anchor" aria-label="anchor" href="#tidy"></a>
+</div>
+</div>
+</section><section class="level3"><h3 id="tidy">Tidy<a class="anchor" aria-label="anchor" href="#tidy"></a>
 </h3>
-<p>Separate the multi-sport athletes in <code>usada_sports</code> as
-<code>multp_sport_athletes</code> and single-sport athletes in
-<code>single_sport_athletes</code>.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<p>Separate the multi-sport athletes in <code>usada_sports</code> as <code>multp_sport_athletes</code> and single-sport athletes in <code>single_sport_athletes</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">multp_sport_athletes</span> <span class="op">&lt;-</span> <span class="va">usada_sports</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">multiple_sports</span> <span class="op">==</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">multp_sport_athletes</span><span class="op">)</span></span>
@@ -332,14 +787,13 @@ personnel are involved in multiple sports.</p>
 <span><span class="co">#&gt;  $ support_personnel : logi [1:697] FALSE FALSE FALSE FALSE FALSE FALSE ...</span></span>
 <span><span class="co">#&gt;  $ paralympic        : logi [1:697] FALSE TRUE FALSE FALSE FALSE FALSE ...</span></span>
 <span><span class="co">#&gt;  $ multiple_sports   : logi [1:697] FALSE FALSE FALSE FALSE FALSE FALSE ...</span></span></code></pre></div>
-<p>The athletes listed with multiple sports will occupy multiple rows in
-a ‘tidy’ version of <code>usada_sports</code>.</p>
+</div>
+<p>The athletes listed with multiple sports will occupy multiple rows in a ‘tidy’ version of <code>usada_sports</code>.</p>
 <ul>
-<li>Passing the sport column to <code><a href="https://tidyr.tidyverse.org/reference/separate_rows.html" class="external-link">tidyr::separate_rows()</a></code> and
-<code><a href="https://stringr.tidyverse.org/reference/str_trim.html" class="external-link">stringr::str_trim()</a></code> in <code>multp_sport_athletes</code>
-will create a <code>tidy_multp_sport_athletes</code> dataset:</li>
+<li>Passing the sport column to <code><a href="https://tidyr.tidyverse.org/reference/separate_rows.html" class="external-link">tidyr::separate_rows()</a></code> and <code><a href="https://stringr.tidyverse.org/reference/str_trim.html" class="external-link">stringr::str_trim()</a></code> in <code>multp_sport_athletes</code> will create a <code>tidy_multp_sport_athletes</code> dataset:</li>
 </ul>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tidy_multp_sport_athletes</span> <span class="op">&lt;-</span> <span class="va">multp_sport_athletes</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate_rows.html" class="external-link">separate_rows</a></span><span class="op">(</span><span class="va">sport</span>, sep <span class="op">=</span> <span class="st">"and|, "</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>sport <span class="op">=</span> <span class="fu">stringr</span><span class="fu">::</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_trim.html" class="external-link">str_trim</a></span><span class="op">(</span><span class="va">sport</span>, side <span class="op">=</span> <span class="st">"both"</span><span class="op">)</span><span class="op">)</span></span>
@@ -354,8 +808,10 @@ will create a <code>tidy_multp_sport_athletes</code> dataset:</li>
 <span><span class="co">#&gt;  $ support_personnel : logi [1:19] FALSE FALSE FALSE FALSE FALSE FALSE ...</span></span>
 <span><span class="co">#&gt;  $ paralympic        : logi [1:19] FALSE FALSE FALSE FALSE FALSE FALSE ...</span></span>
 <span><span class="co">#&gt;  $ multiple_sports   : logi [1:19] TRUE TRUE TRUE TRUE TRUE TRUE ...</span></span></code></pre></div>
+</div>
 <p>Finally, combine the two datasets.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tidy_sports</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span><span class="va">single_sport_athletes</span>, <span class="va">tidy_multp_sport_athletes</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">tidy_sports</span><span class="op">)</span></span>
 <span><span class="co">#&gt; tibble [716 × 9] (S3: tbl_df/tbl/data.frame)</span></span>
@@ -369,13 +825,12 @@ will create a <code>tidy_multp_sport_athletes</code> dataset:</li>
 <span><span class="co">#&gt;  $ paralympic        : logi [1:716] FALSE TRUE FALSE FALSE FALSE FALSE ...</span></span>
 <span><span class="co">#&gt;  $ multiple_sports   : logi [1:716] FALSE FALSE FALSE FALSE FALSE FALSE ...</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="clean_sports">
+</section><section class="level3"><h3 id="clean_sports">
 <strong>clean_sports()</strong><a class="anchor" aria-label="anchor" href="#clean_sports"></a>
 </h3>
-<p>These steps are combined in the <code><a href="../reference/clean_sports.html">clean_sports()</a></code>
-function:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<p>These steps are combined in the <code><a href="../reference/clean_sports.html">clean_sports()</a></code> function:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/clean_sports.html">clean_sports</a></span><span class="op">(</span></span>
 <span>    df <span class="op">=</span> <span class="va">usada_dates</span>, </span>
@@ -392,54 +847,308 @@ function:</p>
 <span><span class="co">#&gt;  $ support_personnel : logi  FALSE FALSE FALSE FALSE FALSE FALSE ...</span></span>
 <span><span class="co">#&gt;  $ paralympic        : logi  FALSE TRUE FALSE FALSE FALSE FALSE ...</span></span>
 <span><span class="co">#&gt;  $ multiple_sports   : logi  FALSE FALSE FALSE FALSE FALSE FALSE ...</span></span></code></pre></div>
+</div>
 <p>Verify there aren’t any duplicates (again).</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tidy_sports</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">athlete</span>, <span class="va">sanction_date</span>, <span class="va">sport</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">n</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 4</span></span></span>
-<span><span class="co">#&gt;   athlete       sanction_date sport                        n</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> *name removed <span style="color: #BB0000;">NA</span>            mixed martial arts           6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> *name removed <span style="color: #BB0000;">NA</span>            paralympic track &amp; field     2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> *name removed <span style="color: #BB0000;">NA</span>            swimming                     4</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> *name removed <span style="color: #BB0000;">NA</span>            track &amp; field                9</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> *name removed <span style="color: #BB0000;">NA</span>            volleyball                   2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> *name removed <span style="color: #BB0000;">NA</span>            weightlifting                3</span></span></code></pre></div>
-<p>We can see the multi-sport athletes are listed in
-<code>tidy_sports</code> (but with one sport per row):</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">n</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="table caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">athlete</th>
+<th style="text-align: left;">sanction_date</th>
+<th style="text-align: left;">sport</th>
+<th style="text-align: right;">n</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">*name removed</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">mixed martial arts</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">*name removed</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">paralympic track &amp; field</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">*name removed</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">swimming</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">*name removed</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">track &amp; field</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">*name removed</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">volleyball</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">*name removed</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">weightlifting</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>We can see the multi-sport athletes are listed in <code>tidy_sports</code> (but with one sport per row):</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tidy_sports</span> <span class="op">|&gt;</span> </span>
 <span>    <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">multiple_sports</span> <span class="op">==</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>    <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">athlete</span>, <span class="va">sport</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 19 × 2</span></span></span>
-<span><span class="co">#&gt;    athlete                       sport                   </span></span>
-<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                   </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> <span style="color: #949494;">"</span>allison, kyler<span style="color: #949494;">"</span>              bobsled                 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> <span style="color: #949494;">"</span>allison, kyler<span style="color: #949494;">"</span>              skeleton                </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> <span style="color: #949494;">"</span>blandford, jenna<span style="color: #949494;">"</span>            cycling                 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> <span style="color: #949494;">"</span>blandford, jenna<span style="color: #949494;">"</span>            triathlon               </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> <span style="color: #949494;">"</span>cruse, j.c.<span style="color: #949494;">"</span>                 bobsled                 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> <span style="color: #949494;">"</span>cruse, j.c.<span style="color: #949494;">"</span>                 skeleton                </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> <span style="color: #949494;">"</span>schrodt, patrick \"dillon\"<span style="color: #949494;">"</span> bobsled                 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> <span style="color: #949494;">"</span>schrodt, patrick \"dillon\"<span style="color: #949494;">"</span> skeleton                </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> <span style="color: #949494;">"</span>green, roderick<span style="color: #949494;">"</span>             paralympic track &amp; field</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> <span style="color: #949494;">"</span>green, roderick<span style="color: #949494;">"</span>             paralympic volleyball   </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> <span style="color: #949494;">"</span>denney phillips, jessica<span style="color: #949494;">"</span>    cycling                 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> <span style="color: #949494;">"</span>denney phillips, jessica<span style="color: #949494;">"</span>    weightlifting           </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> <span style="color: #949494;">"</span>flanagan, tyler<span style="color: #949494;">"</span>             skiing                  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span> <span style="color: #949494;">"</span>flanagan, tyler<span style="color: #949494;">"</span>             snowboarding            </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">15</span> <span style="color: #949494;">"</span>hamilton, tyler<span style="color: #949494;">"</span>             cycling                 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">16</span> <span style="color: #949494;">"</span>hamilton, tyler<span style="color: #949494;">"</span>             triathlon               </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">17</span> <span style="color: #949494;">"</span>bailey, ryan<span style="color: #949494;">"</span>                bobsled                 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">18</span> <span style="color: #949494;">"</span>bailey, ryan<span style="color: #949494;">"</span>                skeleton                </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">19</span> <span style="color: #949494;">"</span>bailey, ryan<span style="color: #949494;">"</span>                track &amp; field</span></span></code></pre></div>
+<span>    <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">athlete</span>, <span class="va">sport</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="table caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">athlete</th>
+<th style="text-align: left;">sport</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">allison, kyler</td>
+<td style="text-align: left;">bobsled</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">allison, kyler</td>
+<td style="text-align: left;">skeleton</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">blandford, jenna</td>
+<td style="text-align: left;">cycling</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">blandford, jenna</td>
+<td style="text-align: left;">triathlon</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cruse, j.c.</td>
+<td style="text-align: left;">bobsled</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cruse, j.c.</td>
+<td style="text-align: left;">skeleton</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">schrodt, patrick “dillon”</td>
+<td style="text-align: left;">bobsled</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">schrodt, patrick “dillon”</td>
+<td style="text-align: left;">skeleton</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">green, roderick</td>
+<td style="text-align: left;">paralympic track &amp; field</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">green, roderick</td>
+<td style="text-align: left;">paralympic volleyball</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">denney phillips, jessica</td>
+<td style="text-align: left;">cycling</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">denney phillips, jessica</td>
+<td style="text-align: left;">weightlifting</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">flanagan, tyler</td>
+<td style="text-align: left;">skiing</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">flanagan, tyler</td>
+<td style="text-align: left;">snowboarding</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">hamilton, tyler</td>
+<td style="text-align: left;">cycling</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">hamilton, tyler</td>
+<td style="text-align: left;">triathlon</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">bailey, ryan</td>
+<td style="text-align: left;">bobsled</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">bailey, ryan</td>
+<td style="text-align: left;">skeleton</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">bailey, ryan</td>
+<td style="text-align: left;">track &amp; field</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+</div>
+</section></section><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
-
 
 
     <footer><div class="pkgdown-footer-left">

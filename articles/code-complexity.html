@@ -96,12 +96,12 @@
 <span><span class="va">report</span></span>
 <span><span class="co">#&gt; &lt;glockr_report&gt; dopingdata (R pkg)</span></span>
 <span><span class="co">#&gt; Source:     21 files, 573 SLOC, 92% comments</span></span>
-<span><span class="co">#&gt; Tests:      test:code 0.97, 18/29 functions never named in tests</span></span>
+<span><span class="co">#&gt; Tests:      test:code 1.35, 6/29 functions never named in tests</span></span>
 <span><span class="co">#&gt; Complexity: 24.6 per 100 SLOC; top 20% of files hold 70%</span></span>
 <span><span class="co">#&gt; Hotspot:    classify_wada_substances.R (28)</span></span>
 <span><span class="co">#&gt; DRYness:    0.77</span></span>
-<span><span class="co">#&gt; Untested:   util_validate_cols, util_write_cache, util_read_cache, util_cache_is_stale, classify_wada_substances, export_extdata, clip_top_file, get_recent_file, dtstamp, split_cols, check_rtxt, guess_basename, pivot_term_long, get_recent, export_data, verify_inst_path, clean_dates, theme_ggp2g</span></span>
-<span><span class="co">#&gt; Flags:      untested functions</span></span></code></pre></div>
+<span><span class="co">#&gt; Untested:   util_validate_cols, util_write_cache, util_read_cache, util_cache_is_stale, classify_wada_substances, clean_dates</span></span>
+<span><span class="co">#&gt; Flags:      none</span></span></code></pre></div>
 </div>
 <section class="level2"><h2 id="metrics-and-thresholds">Metrics and thresholds<a class="anchor" aria-label="anchor" href="#metrics-and-thresholds"></a>
 </h2>
@@ -137,12 +137,12 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;">Test:Code</td>
-<td style="text-align: left;">0.97</td>
+<td style="text-align: left;">1.35</td>
 <td style="text-align: left;">&lt; 0.5</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Untested functions</td>
-<td style="text-align: left;">18/29</td>
+<td style="text-align: left;">6/29</td>
 <td style="text-align: left;">&gt; 30%</td>
 </tr>
 <tr class="even">
@@ -175,7 +175,7 @@
 </table>
 </div>
 </div>
-<p>Flags: untested functions.</p>
+<p>Flags: none.</p>
 </section><section class="level2"><h2 id="most-complex-files">Most complex files<a class="anchor" aria-label="anchor" href="#most-complex-files"></a>
 </h2>
 <p>The table below lists the source files from the highest cyclomatic complexity (the number of independent paths through the code) to the lowest. <code>classify_wada_substances.R</code> sits near the top because its <code>classify_group()</code> helper tests each substance against a long chain of <code>if</code> and <code>else if</code> branches, one for each WADA group.</p>
@@ -380,19 +380,7 @@
 <li><code>util_read_cache</code></li>
 <li><code>util_cache_is_stale</code></li>
 <li><code>classify_wada_substances</code></li>
-<li><code>export_extdata</code></li>
-<li><code>clip_top_file</code></li>
-<li><code>get_recent_file</code></li>
-<li><code>dtstamp</code></li>
-<li><code>split_cols</code></li>
-<li><code>check_rtxt</code></li>
-<li><code>guess_basename</code></li>
-<li><code>pivot_term_long</code></li>
-<li><code>get_recent</code></li>
-<li><code>export_data</code></li>
-<li><code>verify_inst_path</code></li>
 <li><code>clean_dates</code></li>
-<li><code>theme_ggp2g</code></li>
 </ul>
 <p>This list comes from a name match, not line coverage. See <code><a href="../articles/code-health.html">vignette("code-health")</a></code> for line coverage with <code>covr</code>.</p>
 </section><section class="level2"><h2 id="reproducing-the-report">Reproducing the report<a class="anchor" aria-label="anchor" href="#reproducing-the-report"></a>

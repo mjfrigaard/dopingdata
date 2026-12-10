@@ -12,7 +12,9 @@
 <link href="../deps/IBM_Plex_Sans_Condensed-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Cleaning dates">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="clean-dates_files/libs/quarto-html/popper.min.js"></script><script src="clean-dates_files/libs/quarto-html/tippy.umd.min.js"></script><link href="clean-dates_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="clean-dates_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Cleaning dates">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -69,124 +71,286 @@
 
 
   </div>
-</nav><div class="container template-article">
-
-
-
-
+</nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Cleaning dates</h1>
-            
-      
 
-      <div class="d-none name"><code>clean-dates.Rmd</code></div>
+
+
+
+
+      <div class="d-none name"><code></code></div>
     </div>
 
-    
-    
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+
+
+
+
+
+    <div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mjfrigaard.github.io/dopingdata/">dopingdata</a></span><span class="op">)</span></span></code></pre></div>
-<p>Below we’ll fetch the live USADA sanctions data and process the
-text:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+</div>
+<p>Below we’ll fetch the live USADA sanctions data and process the text:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">usada_raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_sanctions_data.html">get_sanctions_data</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">usada</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/process_text.html">process_text</a></span><span class="op">(</span>raw_data <span class="op">=</span> <span class="va">usada_raw</span><span class="op">)</span></span></code></pre></div>
-<div class="section level2">
-<h2 id="dates">Dates<a class="anchor" aria-label="anchor" href="#dates"></a>
+</div>
+<section class="level2"><h2 id="dates">Dates<a class="anchor" aria-label="anchor" href="#dates"></a>
 </h2>
-<p><code>sanction_announced</code> contains the date the sanction was
-announced, and some of these contain two values (<code>original</code>
-and <code>updated</code>). Wrangling these values pose some challenges
-because they aren’t <em>consistently</em> messy:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<p><code>sanction_announced</code> contains the date the sanction was announced, and some of these contain two values (<code>original</code> and <code>updated</code>). Wrangling these values pose some challenges because they aren’t <em>consistently</em> messy:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">bad_dates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">usada</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"^original"</span>, <span class="va">usada</span><span class="op">[[</span><span class="st">'sanction_announced'</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">athlete</span>, <span class="va">sanction_announced</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">bad_dates</span></span>
-<span><span class="co">#&gt;                    athlete                        sanction_announced</span></span>
-<span><span class="co">#&gt; 1           pimenta, pedro original: 09/26/2024; updated: 12/08/2026</span></span>
-<span><span class="co">#&gt; 7              boyle, evan original: 04/24/2026; updated: 09/09/2026</span></span>
-<span><span class="co">#&gt; 33        mitchell, manteo original: 09/26/2025; updated: 02/25/2026</span></span>
-<span><span class="co">#&gt; 57    qualls, robert jerry original: 06/26/2024; updated: 08/13/2025</span></span>
-<span><span class="co">#&gt; 128             jha, kanak  original: 3/20/2023; updated: 12/01/2023</span></span>
-<span><span class="co">#&gt; 212        prempeh, ernest original: 05/07/2019; updated: 02/04/2022</span></span>
-<span><span class="co">#&gt; 215         ngetich, eliud     original: 09/03/21; updated: 01/25/22</span></span>
-<span><span class="co">#&gt; 245             gehm, zach original:  11/04/2019;updated: 05/17/2021</span></span>
-<span><span class="co">#&gt; 276           hudson, ryan   original 12/20/2018; updated 11/04/2020</span></span>
-<span><span class="co">#&gt; 280      paparella, flavia   original: 10/19/2020updated: 01/05/2021</span></span>
-<span><span class="co">#&gt; 291         murdock, vince original: 09/05/2019; updated: 08/26/2020</span></span>
-<span><span class="co">#&gt; 295        rante, danielle original: 07/22/2020, updated: 11/03/2022</span></span>
-<span><span class="co">#&gt; 324       werdum, fabricio   original 09/11/2018; updated 01/16/2020</span></span>
-<span><span class="co">#&gt; 336         jones, stirley original: 06/17/2019; updated: 12/16/2019</span></span>
-<span><span class="co">#&gt; 337               hay, amy original: 10/31/2017; updated: 12/16/2019</span></span>
-<span><span class="co">#&gt; 364           orbon, joane original: 08/12/2019; updated: 09/10/2019</span></span>
-<span><span class="co">#&gt; 379          ribas, amanda  original: 01/10/2018; updated 05/03/2019</span></span>
-<span><span class="co">#&gt; 412     saccente, nicholas original: 02/14/2017; updated: 12/11/2018</span></span>
-<span><span class="co">#&gt; 413           miyao, paulo  original: 05/10/2017;updated: 11/27/2018</span></span>
-<span><span class="co">#&gt; 417 garcia del moral, luis  original: 07/10/2012;updated: 10/26/2018</span></span>
-<span><span class="co">#&gt; 418        bruyneel, johan  original: 04/22/2014;updated: 10/24/2018</span></span>
-<span><span class="co">#&gt; 419   celaya lazama, pedro  original: 04/22/2014;updated: 10/24/2018</span></span>
-<span><span class="co">#&gt; 420            marti, jose  original: 04/22/2014;updated: 10/24/2018</span></span>
-<span><span class="co">#&gt; 421         moffett, shaun   original: 04/24/2018updated: 10/19/2018</span></span>
-<span><span class="co">#&gt; 429           hunter, adam original: 10/28/2016; updated: 09/26/2018</span></span>
-<span><span class="co">#&gt; 508           bailey, ryan original: 08/03/2017; updated: 12/01/2017</span></span>
-<span><span class="co">#&gt; 574          thomas, tammy original: 08/30/2002; updated: 02/13/2017</span></span>
-<span><span class="co">#&gt; 602           tovar, oscar original: 10/28/2015; updated: 10/04/2016</span></span>
-<span><span class="co">#&gt; 642       fischbach, dylan original: 12/18/2015; updated: 04/11/2016</span></span>
-<span><span class="co">#&gt; 663        trafeh, mohamed original: 12/18/2014; updated: 08/25/2015</span></span>
-<span><span class="co">#&gt; 866          young, jerome original: 11/10/2004; updated: 06/17/2008</span></span></code></pre></div>
-<div class="section level3">
-<h3 id="clean_dates">
+<span><span class="va">bad_dates</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="table caption-top">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 33%">
+<col style="width: 60%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">athlete</th>
+<th style="text-align: left;">sanction_announced</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">pimenta, pedro</td>
+<td style="text-align: left;">original: 09/26/2024; updated: 12/08/2026</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">boyle, evan</td>
+<td style="text-align: left;">original: 04/24/2026; updated: 09/09/2026</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">33</td>
+<td style="text-align: left;">mitchell, manteo</td>
+<td style="text-align: left;">original: 09/26/2025; updated: 02/25/2026</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">57</td>
+<td style="text-align: left;">qualls, robert jerry</td>
+<td style="text-align: left;">original: 06/26/2024; updated: 08/13/2025</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">128</td>
+<td style="text-align: left;">jha, kanak</td>
+<td style="text-align: left;">original: 3/20/2023; updated: 12/01/2023</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">212</td>
+<td style="text-align: left;">prempeh, ernest</td>
+<td style="text-align: left;">original: 05/07/2019; updated: 02/04/2022</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">215</td>
+<td style="text-align: left;">ngetich, eliud</td>
+<td style="text-align: left;">original: 09/03/21; updated: 01/25/22</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">245</td>
+<td style="text-align: left;">gehm, zach</td>
+<td style="text-align: left;">original: 11/04/2019;updated: 05/17/2021</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">276</td>
+<td style="text-align: left;">hudson, ryan</td>
+<td style="text-align: left;">original 12/20/2018; updated 11/04/2020</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">280</td>
+<td style="text-align: left;">paparella, flavia</td>
+<td style="text-align: left;">original: 10/19/2020updated: 01/05/2021</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">291</td>
+<td style="text-align: left;">murdock, vince</td>
+<td style="text-align: left;">original: 09/05/2019; updated: 08/26/2020</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">295</td>
+<td style="text-align: left;">rante, danielle</td>
+<td style="text-align: left;">original: 07/22/2020, updated: 11/03/2022</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">324</td>
+<td style="text-align: left;">werdum, fabricio</td>
+<td style="text-align: left;">original 09/11/2018; updated 01/16/2020</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">336</td>
+<td style="text-align: left;">jones, stirley</td>
+<td style="text-align: left;">original: 06/17/2019; updated: 12/16/2019</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">337</td>
+<td style="text-align: left;">hay, amy</td>
+<td style="text-align: left;">original: 10/31/2017; updated: 12/16/2019</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">364</td>
+<td style="text-align: left;">orbon, joane</td>
+<td style="text-align: left;">original: 08/12/2019; updated: 09/10/2019</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">379</td>
+<td style="text-align: left;">ribas, amanda</td>
+<td style="text-align: left;">original: 01/10/2018; updated 05/03/2019</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">412</td>
+<td style="text-align: left;">saccente, nicholas</td>
+<td style="text-align: left;">original: 02/14/2017; updated: 12/11/2018</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">413</td>
+<td style="text-align: left;">miyao, paulo</td>
+<td style="text-align: left;">original: 05/10/2017;updated: 11/27/2018</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">417</td>
+<td style="text-align: left;">garcia del moral, luis</td>
+<td style="text-align: left;">original: 07/10/2012;updated: 10/26/2018</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">418</td>
+<td style="text-align: left;">bruyneel, johan</td>
+<td style="text-align: left;">original: 04/22/2014;updated: 10/24/2018</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">419</td>
+<td style="text-align: left;">celaya lazama, pedro</td>
+<td style="text-align: left;">original: 04/22/2014;updated: 10/24/2018</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">420</td>
+<td style="text-align: left;">marti, jose</td>
+<td style="text-align: left;">original: 04/22/2014;updated: 10/24/2018</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">421</td>
+<td style="text-align: left;">moffett, shaun</td>
+<td style="text-align: left;">original: 04/24/2018updated: 10/19/2018</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">429</td>
+<td style="text-align: left;">hunter, adam</td>
+<td style="text-align: left;">original: 10/28/2016; updated: 09/26/2018</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">508</td>
+<td style="text-align: left;">bailey, ryan</td>
+<td style="text-align: left;">original: 08/03/2017; updated: 12/01/2017</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">574</td>
+<td style="text-align: left;">thomas, tammy</td>
+<td style="text-align: left;">original: 08/30/2002; updated: 02/13/2017</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">602</td>
+<td style="text-align: left;">tovar, oscar</td>
+<td style="text-align: left;">original: 10/28/2015; updated: 10/04/2016</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">642</td>
+<td style="text-align: left;">fischbach, dylan</td>
+<td style="text-align: left;">original: 12/18/2015; updated: 04/11/2016</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">663</td>
+<td style="text-align: left;">trafeh, mohamed</td>
+<td style="text-align: left;">original: 12/18/2014; updated: 08/25/2015</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">866</td>
+<td style="text-align: left;">young, jerome</td>
+<td style="text-align: left;">original: 11/10/2004; updated: 06/17/2008</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<section class="level3"><h3 id="clean_dates">
 <strong>clean_dates()</strong><a class="anchor" aria-label="anchor" href="#clean_dates"></a>
 </h3>
-<p>I’ve written a <code><a href="../reference/clean_dates.html">clean_dates()</a></code> function that takes
-<code>date_col</code>, <code>split</code> and <code>pattern</code>
-arguments:</p>
+<p>I’ve written a <code><a href="../reference/clean_dates.html">clean_dates()</a></code> function that takes <code>date_col</code>, <code>split</code> and <code>pattern</code> arguments:</p>
 <ul>
-<li><p><code>df</code> = processed USADA dataset with messy
-dates</p></li>
-<li><p><code>date_col</code> = sanction date column (usually
-<code>sanction_announced</code>)</p></li>
-<li><p><code>split</code> = regex to pass to split argument of
-<code><a href="https://rdrr.io/r/base/strsplit.html" class="external-link">strsplit()</a></code> (defaults to <code>"updated"</code>)</p></li>
-<li><p><code>pattern</code> = regex for other non-date pattern (defaults
-to <code>"original"</code>)</p></li>
+<li><p><code>df</code> = processed USADA dataset with messy dates</p></li>
+<li><p><code>date_col</code> = sanction date column (usually <code>sanction_announced</code>)</p></li>
+<li><p><code>split</code> = regex to pass to split argument of <code><a href="https://rdrr.io/r/base/strsplit.html" class="external-link">strsplit()</a></code> (defaults to <code>"updated"</code>)</p></li>
+<li><p><code>pattern</code> = regex for other non-date pattern (defaults to <code>"original"</code>)</p></li>
 </ul>
-<p>Below, <code><a href="../reference/clean_dates.html">clean_dates()</a></code> is demonstrated on a couple of the
-messy rows found above:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<p>Below, <code><a href="../reference/clean_dates.html">clean_dates()</a></code> is demonstrated on a couple of the messy rows found above:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/clean_dates.html">clean_dates</a></span><span class="op">(</span></span>
 <span>  df <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">bad_dates</span>, <span class="fl">2</span><span class="op">)</span>,</span>
 <span>  date_col <span class="op">=</span> <span class="st">"sanction_announced"</span>,</span>
 <span>  split <span class="op">=</span> <span class="st">"updated"</span>,</span>
-<span>  pattern <span class="op">=</span> <span class="st">"original"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;          athlete                        sanction_announced pattern_date</span></span>
-<span><span class="co">#&gt; 1 pimenta, pedro original: 09/26/2024; updated: 12/08/2026   2024-09-26</span></span>
-<span><span class="co">#&gt; 7    boyle, evan original: 04/24/2026; updated: 09/09/2026   2026-04-24</span></span>
-<span><span class="co">#&gt;   split_date</span></span>
-<span><span class="co">#&gt; 1 2026-12-08</span></span>
-<span><span class="co">#&gt; 7 2026-09-09</span></span></code></pre></div>
-<p>For <code>usada</code>, split the data into three
-<code>data.frame</code>s (<code>bad_dates</code>,
-<code>good_dates</code>, and <code>no_dates</code>).</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<span>  pattern <span class="op">=</span> <span class="st">"original"</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="table caption-top">
+<colgroup>
+<col style="width: 3%">
+<col style="width: 17%">
+<col style="width: 50%">
+<col style="width: 15%">
+<col style="width: 13%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">athlete</th>
+<th style="text-align: left;">sanction_announced</th>
+<th style="text-align: left;">pattern_date</th>
+<th style="text-align: left;">split_date</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">pimenta, pedro</td>
+<td style="text-align: left;">original: 09/26/2024; updated: 12/08/2026</td>
+<td style="text-align: left;">2024-09-26</td>
+<td style="text-align: left;">2026-12-08</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">boyle, evan</td>
+<td style="text-align: left;">original: 04/24/2026; updated: 09/09/2026</td>
+<td style="text-align: left;">2026-04-24</td>
+<td style="text-align: left;">2026-09-09</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>For <code>usada</code>, split the data into three <code>data.frame</code>s (<code>bad_dates</code>, <code>good_dates</code>, and <code>no_dates</code>).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">bad_dates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">usada</span>, </span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"^original"</span>, <span class="va">usada</span><span class="op">[[</span><span class="st">'sanction_announced'</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">good_dates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">usada</span>, </span>
 <span>  <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"^original"</span>, <span class="va">usada</span><span class="op">[[</span><span class="st">'sanction_announced'</span><span class="op">]</span><span class="op">]</span><span class="op">)</span> <span class="op">&amp;</span> <span class="va">sanction_announced</span> <span class="op">!=</span> <span class="st">""</span><span class="op">)</span></span>
 <span><span class="va">no_dates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">usada</span>,</span>
 <span>  <span class="va">athlete</span> <span class="op">==</span> <span class="st">"*name removed"</span> <span class="op">&amp;</span> <span class="va">sanction_announced</span> <span class="op">==</span> <span class="st">""</span><span class="op">)</span></span></code></pre></div>
-<p>Clean dates in <code>bad_dates</code> by splitting the bad dates on
-<code>"updated"</code> and provided <code>"original"</code> as the
-pattern (the opposite will also work). The <code>sanction_date</code>
-column will contain the correctly formatted updated
-<code>sanction_date</code>.</p>
-<p>After formatting <code>good_dates</code> and removing
-<code>original_date</code> column we can combine the two with
-<code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind()</a></code>.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+</div>
+<p>Clean dates in <code>bad_dates</code> by splitting the bad dates on <code>"updated"</code> and provided <code>"original"</code> as the pattern (the opposite will also work). The <code>sanction_date</code> column will contain the correctly formatted updated <code>sanction_date</code>.</p>
+<p>After formatting <code>good_dates</code> and removing <code>original_date</code> column we can combine the two with <code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind()</a></code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cleaned_dates</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/clean_dates.html">clean_dates</a></span><span class="op">(</span></span>
 <span>  df <span class="op">=</span> <span class="va">bad_dates</span>, </span>
 <span>  date_col <span class="op">=</span> <span class="st">"sanction_announced"</span>, </span>
@@ -211,11 +375,155 @@ column will contain the correctly formatted updated
 <span><span class="co">#&gt;  $ sanction_announced: chr  "12/07/2026" "10/30/2026" "09/24/2026" "09/21/2026" ...</span></span>
 <span><span class="co">#&gt;  $ sanction_date     : Date, format: "2026-12-07" "2026-10-30" ...</span></span></code></pre></div>
 </div>
-</div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+</section></section><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
-
 
 
     <footer><div class="pkgdown-footer-left">

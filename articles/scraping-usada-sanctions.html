@@ -12,7 +12,9 @@
 <link href="../deps/IBM_Plex_Sans_Condensed-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Scraping USADA sanctions">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="scraping-usada-sanctions_files/libs/quarto-html/popper.min.js"></script><script src="scraping-usada-sanctions_files/libs/quarto-html/tippy.umd.min.js"></script><link href="scraping-usada-sanctions_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="scraping-usada-sanctions_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Scraping USADA sanctions">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -69,53 +71,45 @@
 
 
   </div>
-</nav><div class="container template-article">
-
-
-
-
+</nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Scraping USADA sanctions</h1>
-            
-      
 
-      <div class="d-none name"><code>scraping-usada-sanctions.Rmd</code></div>
+
+
+
+
+      <div class="d-none name"><code></code></div>
     </div>
 
-    
-    
-<p>Packages:</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+
+
+
+
+
+    <p>Packages:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mjfrigaard.github.io/dopingdata/">dopingdata</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://docs.ropensci.org/robotstxt/" class="external-link">robotstxt</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>robotstxt_warn <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
-<div class="section level2">
-<h2 id="usada-sanction-data">USADA sanction data<a class="anchor" aria-label="anchor" href="#usada-sanction-data"></a>
-</h2>
-<p>The data comes from the <a href="https://www.usada.org/results/sanctions/" class="external-link">USADA sanctions
-page</a>, which hosts two tables:</p>
-<ul>
-<li>the <strong>sanctions table</strong> (Athlete, Sport,
-Substance/Reason, Sanction Terms, Sanction Announced)</li>
-<li>the <strong>prohibited association table</strong>, listing athlete
-support personnel (coaches, trainers, etc.) currently ineligible under
-the Prohibited Association rule (Name, Suspension Ends)</li>
-</ul>
 </div>
-<div class="section level2">
-<h2 id="use-your-manners">Use your manners<a class="anchor" aria-label="anchor" href="#use-your-manners"></a>
+<section class="level2"><h2 id="usada-sanction-data">USADA sanction data<a class="anchor" aria-label="anchor" href="#usada-sanction-data"></a>
 </h2>
-<p>Because this package is built on top of the efforts of the fine
-people who collected, organized, and shared their data,
-<code>dopingdata</code> uses the <a href="https://dmi3kno.github.io/polite/" class="external-link"><code>polite</code> package</a>
-to fetch this page, which respects <code>robots.txt</code> and its
-crawl-delay rules.</p>
-<div class="section level3">
-<h3 id="check-robots-txt">Check <code>robots.txt</code><a class="anchor" aria-label="anchor" href="#check-robots-txt"></a>
+<p>The data comes from the <a href="https://www.usada.org/results/sanctions/" class="external-link">USADA sanctions page</a>, which hosts two tables:</p>
+<ul>
+<li>the <strong>sanctions table</strong> (Athlete, Sport, Substance/Reason, Sanction Terms, Sanction Announced)</li>
+<li>the <strong>prohibited association table</strong>, listing athlete support personnel (coaches, trainers, etc.) currently ineligible under the Prohibited Association rule (Name, Suspension Ends)</li>
+</ul></section><section class="level2"><h2 id="use-your-manners">Use your manners<a class="anchor" aria-label="anchor" href="#use-your-manners"></a>
+</h2>
+<p>Because this package is built on top of the efforts of the fine people who collected, organized, and shared their data, <code>dopingdata</code> uses the <a href="https://dmi3kno.github.io/polite/" class="external-link"><code>polite</code> package</a> to fetch this page, which respects <code>robots.txt</code> and its crawl-delay rules.</p>
+<section class="level3"><h3 id="check-robots-txt">Check <code>robots.txt</code>
+<a class="anchor" aria-label="anchor" href="#check-robots-txt"></a>
 </h3>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rtxt</span> <span class="op">&lt;-</span> <span class="fu">robotstxt</span><span class="fu">::</span><span class="fu"><a href="https://docs.ropensci.org/robotstxt/reference/robotstxt.html" class="external-link">robotstxt</a></span><span class="op">(</span>domain <span class="op">=</span> <span class="st">"https://www.usada.org/"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">rtxt</span><span class="op">$</span><span class="fu">check</span><span class="op">(</span></span>
@@ -123,45 +117,32 @@ crawl-delay rules.</p>
 <span>  bot   <span class="op">=</span> <span class="st">"*"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
-</div>
-<div class="section level2">
-<h2 id="getting-the-data">Getting the data<a class="anchor" aria-label="anchor" href="#getting-the-data"></a>
+</section></section><section class="level2"><h2 id="getting-the-data">Getting the data<a class="anchor" aria-label="anchor" href="#getting-the-data"></a>
 </h2>
-<p>Rather than scraping the page yourself, <code>dopingdata</code>
-provides a small cached API modeled on the <a href="https://benyamindsmith.github.io/fightr/index.html" class="external-link"><code>fightr</code></a>
-package: <code>get_*()</code> functions return data from a local cache
-and refresh it automatically once it’s more than
-<code>max_age_days</code> old (7 days by default), and
-<code>update_*()</code> functions force a refresh. Fetching only ever
-happens when you explicitly call one of these functions — never on
-package load.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<p>Rather than scraping the page yourself, <code>dopingdata</code> provides a small cached API modeled on the <a href="https://benyamindsmith.github.io/fightr/index.html" class="external-link"><code>fightr</code></a> package: <code>get_*()</code> functions return data from a local cache and refresh it automatically once it’s more than <code>max_age_days</code> old (7 days by default), and <code>update_*()</code> functions force a refresh. Fetching only ever happens when you explicitly call one of these functions — never on package load.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sanctions</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_sanctions_data.html">get_sanctions_data</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">sanctions</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">prohibited_association</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_prohibited_association.html">get_prohibited_association</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">prohibited_association</span><span class="op">)</span></span></code></pre></div>
+</div>
 <p>To force a refresh regardless of cache age:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/update_sanctions_data.html">update_sanctions_data</a></span><span class="op">(</span>verbose <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="../reference/update_sanctions_data.html">update_sanctions_data()</a></code> makes a single request for the
-page and refreshes both cached tables, so calling
-<code><a href="../reference/get_sanctions_data.html">get_sanctions_data()</a></code> and
-<code><a href="../reference/get_prohibited_association.html">get_prohibited_association()</a></code> back to back doesn’t trigger
-two separate scrapes.</p>
-<div class="section level3">
-<h3 id="call-stack">Call stack<a class="anchor" aria-label="anchor" href="#call-stack"></a>
+</div>
+<p><code><a href="../reference/update_sanctions_data.html">update_sanctions_data()</a></code> makes a single request for the page and refreshes both cached tables, so calling <code><a href="../reference/get_sanctions_data.html">get_sanctions_data()</a></code> and <code><a href="../reference/get_prohibited_association.html">get_prohibited_association()</a></code> back to back doesn’t trigger two separate scrapes.</p>
+<section class="level3"><h3 id="call-stack">Call stack<a class="anchor" aria-label="anchor" href="#call-stack"></a>
 </h3>
-<p>The tree below shows how <code><a href="../reference/get_sanctions_data.html">get_sanctions_data()</a></code> uses the
-cache. It comes from <a href="https://mjfrigaard.github.io/stackcallr/" class="external-link"><code>stackcallr</code></a>,
-which parses the files in <code>R/</code> without running them.
-<code><a href="../reference/util_cache_is_stale.html">util_cache_is_stale()</a></code> checks the age of the cached file.
-When the file is stale, <code><a href="../reference/update_sanctions_data.html">update_sanctions_data()</a></code> fetches the
-page, checks its columns with <code><a href="../reference/util_validate_cols.html">util_validate_cols()</a></code>, and
-writes the cache. Otherwise <code><a href="../reference/util_read_cache.html">util_read_cache()</a></code> reads the
-cached copy.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<p>The tree below shows how <code><a href="../reference/get_sanctions_data.html">get_sanctions_data()</a></code> uses the cache. It comes from <a href="https://mjfrigaard.github.io/stackcallr/" class="external-link"><code>stackcallr</code></a>, which parses the files in <code>R/</code> without running them. <code><a href="../reference/util_cache_is_stale.html">util_cache_is_stale()</a></code> checks the age of the cached file. When the file is stale, <code><a href="../reference/update_sanctions_data.html">update_sanctions_data()</a></code> fetches the page, checks its columns with <code><a href="../reference/util_validate_cols.html">util_validate_cols()</a></code>, and writes the cache. Otherwise <code><a href="../reference/util_read_cache.html">util_read_cache()</a></code> reads the cached copy.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"../R"</span>, root <span class="op">=</span> <span class="st">"get_sanctions_data"</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
 <pre><code>█─get_sanctions_data
 ├─█─util_cache_is_stale
 │ └─util_sanctions_cache_dir
@@ -174,12 +155,11 @@ cached copy.</p>
   └─util_sanctions_cache_dir</code></pre>
 </div>
 </div>
-<div class="section level2">
-<h2 id="exporting-the-data">Exporting the data<a class="anchor" aria-label="anchor" href="#exporting-the-data"></a>
+</section></section><section class="level2"><h2 id="exporting-the-data">Exporting the data<a class="anchor" aria-label="anchor" href="#exporting-the-data"></a>
 </h2>
-<p>Some common tasks (like exporting a data frame as a <code>.csv</code>
-file into a date-stamped folder) have been wrapped in functions:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<p>Some common tasks (like exporting a data frame as a <code>.csv</code> file into a date-stamped folder) have been wrapped in functions:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">usada_sanctions_raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_sanctions_data.html">get_sanctions_data</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">usada_sanctions_raw</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Classes 'tbl_df', 'tbl' and 'data.frame':    1061 obs. of  5 variables:</span></span>
@@ -188,21 +168,169 @@ file into a date-stamped folder) have been wrapped in functions:</p>
 <span><span class="co">#&gt;  $ Substance/Reason  : chr  "Clomiphene; Non-Analytical: Violation of Period of Ineligibility" "BPC-157; TB-500" "Roxadustat" "Testosterone" ...</span></span>
 <span><span class="co">#&gt;  $ Sanction Terms    : chr  "1-Year Suspension; Loss of Results; Additional 2-Month Suspension" "2-Year Suspension; Loss of Results" "4-Year Suspension; Loss of Results" "1-Year Suspension; Loss of Results" ...</span></span>
 <span><span class="co">#&gt;  $ Sanction Announced: chr  "Original: 09/26/2024; Updated: 12/08/2026" "12/07/2026" "10/30/2026" "09/24/2026" ...</span></span></code></pre></div>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/export_data.html">export_data</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="va">usada_sanctions_raw</span>,</span>
 <span>  path <span class="op">=</span> <span class="st">"../dev"</span><span class="op">)</span></span></code></pre></div>
-<p>There’s also an <code><a href="../reference/export_extdata.html">export_extdata()</a></code> function if you’re
-storing the data in a package:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+</div>
+<p>There’s also an <code><a href="../reference/export_extdata.html">export_extdata()</a></code> function if you’re storing the data in a package:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/export_extdata.html">export_extdata</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="va">usada_sanctions_raw</span>,</span>
 <span>  path <span class="op">=</span> <span class="st">"dev"</span><span class="op">)</span></span></code></pre></div>
 </div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+</section><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
-
 
 
     <footer><div class="pkgdown-footer-left">
