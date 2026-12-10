@@ -1,29 +1,32 @@
 ---
 title: "Cleaning dates"
-output: 
-  rmarkdown::html_vignette:
-    df_print: kable
 vignette: >
   %\VignetteIndexEntry{Cleaning dates}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
+df-print: kable
 ---
 
-```{r, include = FALSE}
+```{r}
+#| include: false
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
 )
 ```
 
-```{r setup}
+```{r}
+#| label: setup
 library(dopingdata)
 ```
 
 
 Below we'll fetch the live USADA sanctions data and process the text:
 
-```{r echo=TRUE, message=FALSE, warning=FALSE}
+```{r}
+#| echo: true
+#| message: false
+#| warning: false
 usada_raw <- get_sanctions_data()
 usada <- process_text(raw_data = usada_raw)
 ```

@@ -1,17 +1,14 @@
 ---
 title: "Visualizing counts"
-output: 
-  rmarkdown::html_vignette:
-    toc: true
-    toc_depth: 4
-    df_print: kable
 vignette: >
   %\VignetteIndexEntry{Visualizing counts}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
+df-print: kable
 ---
 
-```{r, include = FALSE}
+```{r}
+#| include: false
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
@@ -29,7 +26,8 @@ options(
   )
 ```
 
-```{r setup}
+```{r}
+#| label: setup
 library(dopingdata)
 ```
 
@@ -94,7 +92,9 @@ tidy_substances |>
 
 
 
-```{r eval=TRUE, echo=FALSE}
+```{r}
+#| eval: true
+#| echo: false
 knitr::include_graphics("../man/figures/total_aafs-1.png")
 ```
 
@@ -121,7 +121,9 @@ tidy_substances |>
 
 
 
-```{r eval=TRUE, echo=FALSE}
+```{r}
+#| eval: true
+#| echo: false
 knitr::include_graphics("../man/figures/top10_sports-1.png")
 ```
 
@@ -168,7 +170,9 @@ ggplot2::ggplot(data = heatmap_substances,
 ```
 
 
-```{r eval=TRUE, echo=FALSE}
+```{r}
+#| eval: true
+#| echo: false
 knitr::include_graphics("../man/figures/heatmap_substances-1.png")
 ```
 
@@ -211,7 +215,9 @@ tidy_substances |>
   ggplot2::theme(legend.position = 'none')
 ```
 
-```{r eval=TRUE, echo=FALSE}
+```{r}
+#| eval: true
+#| echo: false
 knitr::include_graphics("../man/figures/top3_sports-1.png")
 ```
 
@@ -235,7 +241,9 @@ ggplot2::ggplot(data = waffle_weightlifting,
     x = "", y = "")
 ```
 
-```{r eval=TRUE, echo=FALSE}
+```{r}
+#| eval: true
+#| echo: false
 knitr::include_graphics("../man/figures/waffle_weightlifting-1.png")
 ```
 
@@ -256,7 +264,9 @@ ggplot2::ggplot(data = waffle_mma,
     x = "", y = "")
 ```
 
-```{r eval=TRUE, echo=FALSE}
+```{r}
+#| eval: true
+#| echo: false
 knitr::include_graphics("../man/figures/waffle_mma-1.png")
 ```
 
@@ -279,6 +289,8 @@ ggplot2::ggplot(data = waffle_cycling,
 
 
 
-```{r eval=TRUE, echo=FALSE}
+```{r}
+#| eval: true
+#| echo: false
 knitr::include_graphics("../man/figures/waffle_cycling-1.png")
 ```

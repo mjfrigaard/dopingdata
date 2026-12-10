@@ -1,17 +1,15 @@
 ---
 title: "Scraping USADA sanctions"
-output:
-  rmarkdown::html_vignette:
-    toc: true
-    toc_depth: 4
-    df_print: kable
 vignette: >
   %\VignetteIndexEntry{Scraping USADA sanctions}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
+df-print: kable
 ---
 
-```{r setup, include = FALSE}
+```{r}
+#| label: setup
+#| include: false
 knitr::opts_chunk$set(
   eval = FALSE,
   collapse = TRUE,
@@ -30,7 +28,11 @@ options(robotstxt_warn = FALSE)
 
 Packages:
 
-```{r pkg, eval=TRUE, message=FALSE, warning=FALSE}
+```{r}
+#| label: pkg
+#| eval: true
+#| message: false
+#| warning: false
 library(dopingdata)
 library(robotstxt)
 options(robotstxt_warn = FALSE)
@@ -53,7 +55,8 @@ to fetch this page, which respects `robots.txt` and its crawl-delay rules.
 
 ### Check `robots.txt`
 
-```{r rt}
+```{r}
+#| label: rt
 rtxt <- robotstxt::robotstxt(domain = "https://www.usada.org/")
 
 rtxt$check(
@@ -70,19 +73,25 @@ return data from a local cache and refresh it automatically once it's more than 
 old (7 days by default), and `update_*()` functions force a refresh. Fetching only ever happens
 when you explicitly call one of these functions — never on package load.
 
-```{r get_sanctions_data, eval=FALSE}
+```{r}
+#| label: get_sanctions_data
+#| eval: false
 sanctions <- get_sanctions_data()
 str(sanctions)
 ```
 
-```{r get_prohibited_association, eval=FALSE}
+```{r}
+#| label: get_prohibited_association
+#| eval: false
 prohibited_association <- get_prohibited_association()
 str(prohibited_association)
 ```
 
 To force a refresh regardless of cache age:
 
-```{r update_sanctions_data, eval=FALSE}
+```{r}
+#| label: update_sanctions_data
+#| eval: false
 update_sanctions_data(verbose = TRUE)
 ```
 
@@ -107,12 +116,18 @@ stackcallr::call_tree_dir("../R", root = "get_sanctions_data")
 Some common tasks (like exporting a data frame as a `.csv` file into a date-stamped folder) have
 been wrapped in functions:
 
-```{r usada_sanctions_raw, echo=TRUE, message=FALSE, warning=FALSE, eval=TRUE}
+```{r}
+#| label: usada_sanctions_raw
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
 usada_sanctions_raw <- get_sanctions_data()
 str(usada_sanctions_raw)
 ```
 
-```{r eval=FALSE}
+```{r}
+#| eval: false
 export_data(
   x = usada_sanctions_raw,
   path = "../dev")
@@ -120,7 +135,8 @@ export_data(
 
 There's also an `export_extdata()` function if you're storing the data in a package:
 
-```{r eval=FALSE}
+```{r}
+#| eval: false
 export_extdata(
   x = usada_sanctions_raw,
   path = "dev")

@@ -1,17 +1,14 @@
 ---
 title: "clean-sports"
-output: 
-  rmarkdown::html_vignette:
-    toc: true
-    toc_depth: 4
-    df_print: kable
 vignette: >
   %\VignetteIndexEntry{clean-sports}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
+df-print: kable
 ---
 
-```{r, include = FALSE}
+```{r}
+#| include: false
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
@@ -22,11 +19,16 @@ options(
   )
 ```
 
-```{r setup, message=FALSE, warning=FALSE}
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
 library(dopingdata)
 ```
 
-```{r pkgs, eval=TRUE}
+```{r}
+#| label: pkgs
+#| eval: true
 if ("pak" %nin% loadedNamespaces()) {
   install.packages("pak", quiet = TRUE)
 }
@@ -34,7 +36,9 @@ pkgs <- c("dplyr", "stringr", "tidyr", "forcats")
 install.packages(pkgs, quiet = TRUE)
 ```
 
-```{r message=FALSE, warning=FALSE}
+```{r}
+#| message: false
+#| warning: false
 library(dplyr)
 library(stringr)
 library(tidyr)
@@ -43,7 +47,10 @@ library(forcats)
 
 Reproducing the `usada_dates` dataset from the ["Cleaning dates"](clean-dates.html) article:
 
-```{r echo=TRUE, message=FALSE, warning=FALSE}
+```{r}
+#| echo: true
+#| message: false
+#| warning: false
 usada_raw <- get_sanctions_data()
 usada <- process_text(raw_data = usada_raw)
 
@@ -77,7 +84,8 @@ str(usada_sports)
 
 We can start by counting the `sport` column:
 
-```{r count-sports-raw}
+```{r}
+#| label: count-sports-raw
 usada_sports |> 
   dplyr::count(sport, sort = TRUE)
 ```
@@ -86,7 +94,8 @@ usada_sports |>
 
 Some of the sports aren't sports--they're `athlete support personnel`. These need a  `support_personnel` identifier.
 
-```{r support_personnel}
+```{r}
+#| label: support_personnel
 usada_sports <- dplyr::mutate(usada_sports, 
   # support_personnel
   support_personnel = 
@@ -104,7 +113,8 @@ usada_sports |>
 
 Convert sports like `track & field` to `track and field` to help determine which athletes/support personnel are involved in multiple sports.
 
-```{r track-field}
+```{r}
+#| label: track-field
 usada_sports <- dplyr::mutate(usada_sports,
   # track & field
   sport = stringr::str_replace_all(sport, 'track and field', 'track & field'))
@@ -120,7 +130,8 @@ usada_sports |>
 
 The incorrect spelling for `brazilian jiu-jitsu` (`brazillian jiu-jitsu`) is corrected below.
 
-```{r bjj}
+```{r}
+#| label: bjj
 usada_sports <- dplyr::mutate(usada_sports, 
   # brazilian jiu-jitsu
   sport = dplyr::case_when(
@@ -136,7 +147,8 @@ usada_sports |>
 
 An identifier for paralympic sports: `paralympic`. 
 
-```{r paralympic}
+```{r}
+#| label: paralympic
 usada_sports <- dplyr::mutate(usada_sports, 
   # paralympic
   paralympic = 
@@ -153,7 +165,8 @@ usada_sports |>
 
 Identify the multiple sports using `and` and `, ` in a regular expression. 
 
-```{r multiple_sports}
+```{r}
+#| label: multiple_sports
 usada_sports <- dplyr::mutate(usada_sports, 
   # multiple_sports
   multiple_sports = 
@@ -170,7 +183,9 @@ usada_sports |>
 
 Separate the multi-sport athletes in `usada_sports` as `multp_sport_athletes` and single-sport athletes in `single_sport_athletes`.
 
-```{r create-multp_sport_athletes-single_sport_athletes, collapse=TRUE}
+```{r}
+#| label: create-multp_sport_athletes-single_sport_athletes
+#| collapse: true
 multp_sport_athletes <- usada_sports |> 
   dplyr::filter(multiple_sports == TRUE)
 str(multp_sport_athletes)
@@ -184,7 +199,8 @@ The athletes listed with multiple sports will occupy multiple rows in a 'tidy' v
 
   -   Passing the sport column to `tidyr::separate_rows()` and `stringr::str_trim()` in  `multp_sport_athletes` will create a `tidy_multp_sport_athletes` dataset:
 
-```{r tidy_multp_sport_athletes}
+```{r}
+#| label: tidy_multp_sport_athletes
 tidy_multp_sport_athletes <- multp_sport_athletes |> 
   tidyr::separate_rows(sport, sep = "and|, ") |> 
   dplyr::mutate(sport = stringr::str_trim(sport, side = "both"))
@@ -193,7 +209,8 @@ str(tidy_multp_sport_athletes)
 
 Finally, combine the two datasets.
 
-```{r tidy_sports}
+```{r}
+#| label: tidy_sports
 tidy_sports <- dplyr::bind_rows(single_sport_athletes, tidy_multp_sport_athletes)
 str(tidy_sports)
 ```
@@ -202,7 +219,9 @@ str(tidy_sports)
 
 These steps are combined in the `clean_sports()` function: 
 
-```{r clean_sports-function, eval=TRUE}
+```{r}
+#| label: clean_sports-function
+#| eval: true
 str(
   clean_sports(
     df = usada_dates, 
@@ -221,7 +240,8 @@ tidy_sports |>
 
 We can see the multi-sport athletes are listed in `tidy_sports` (but with one sport per row):
 
-```{r check-tidy_sports}
+```{r}
+#| label: check-tidy_sports
 tidy_sports |> 
     dplyr::filter(multiple_sports == TRUE) |> 
     dplyr::select(athlete, sport)

@@ -1,17 +1,14 @@
 ---
 title: "Classifying substances"
-output: 
-  rmarkdown::html_vignette:
-    toc: true
-    toc_depth: 4
-    df_print: kable
 vignette: >
   %\VignetteIndexEntry{Classifying substances}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
+df-print: kable
 ---
 
-```{r, include = FALSE}
+```{r}
+#| include: false
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
@@ -23,11 +20,16 @@ options(
 ```
 
 
-```{r setup, message=FALSE, warning=FALSE}
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
 library(dopingdata)
 ```
 
-```{r pkgs, eval=FALSE}
+```{r}
+#| label: pkgs
+#| eval: false
 if ("pak" %nin% loadedNamespaces()) {
   install.packages("pak", quiet = TRUE)
 }
@@ -35,7 +37,9 @@ pkgs <- c("dplyr", "stringr", "tidyr", "forcats")
 pak::pak(pkgs)
 ```
 
-```{r message=FALSE, warning=FALSE}
+```{r}
+#| message: false
+#| warning: false
 library(dplyr)
 library(stringr)
 library(tidyr)
@@ -45,7 +49,11 @@ library(forcats)
 This vignette covers classifying 'adverse analytic findings' for a single banned substance.
 Reproducing the `tidy_sports` dataset from the ["clean-sports"](clean-sports.html) article:
 
-```{r echo=TRUE, eval=TRUE, message=FALSE, warning=FALSE}
+```{r}
+#| echo: true
+#| eval: true
+#| message: false
+#| warning: false
 usada_raw <- get_sanctions_data()
 usada <- process_text(raw_data = usada_raw)
 
@@ -89,12 +97,14 @@ The `substance_reason` column contains the details of the sanction, which can in
 
 We will use regular expressions to identify the type of substance behind the sanction. See the examples below:
 
-```{r steroid-view}
+```{r}
+#| label: steroid-view
 stringr::str_view(tidy_sports[['substance_reason']], 
   "use \\(epo & hgh\\)", match = TRUE)
 ```
 
-```{r non-analytic-view}
+```{r}
+#| label: non-analytic-view
 stringr::str_view(tidy_sports[['substance_reason']],
   "tampering, complicity", match = TRUE)
 ```
@@ -105,7 +115,9 @@ Most of the non-analytic sanctions include the terms `non-analytic`/`non-analyti
 
 I can pass these terms as regular expressions to create the `sanction_type` variable, which will contain two values: `non-analytic` and `analytic`. I'll save this variable in a new intermediate `substances` dataset:
 
-```{r usada_sanction_types, eval=TRUE}
+```{r}
+#| label: usada_sanction_types
+#| eval: true
 substances <- dplyr::mutate(.data = tidy_sports,
     sanction_type = dplyr::case_when(
       stringr::str_detect(string = substance_reason,
@@ -127,7 +139,9 @@ Now I can filter `substances` to the `analytical` sanctions in `sanction_type`.
 Let's take a look at four different sanctions, pulled from the live data (one for each
 combination of `sanction_type` and single vs. multiple substance/reason):
 
-```{r substance_type_examples, echo=TRUE}
+```{r}
+#| label: substance_type_examples
+#| echo: true
 substance_type_examples <- substances |>
   dplyr::mutate(substance_cat = dplyr::if_else(
     stringr::str_detect(substance_reason, "; |, | and | & | / "),
@@ -143,7 +157,8 @@ substance_type_examples
 
 We can see analytic and non-analytic sanctions, with both single and multiple substance/reason. Fortunately, the sanctions with multiple items are separated by either semicolons (`; `), commas (`, `), or a conjunction (`and`), and can be separated by a regular expression:
 
-```{r test-substance_cat}
+```{r}
+#| label: test-substance_cat
 dplyr::mutate(substance_type_examples,
   substance_cat = dplyr::case_when(
     # identify the multiple_sr substances using a regular expression
@@ -171,7 +186,8 @@ substances |>
 
 First create a dataset that contains the sanctions with a *single* substance listed. Store these in `single_analytic_substances`.
 
-```{r single_analytic_substances}
+```{r}
+#| label: single_analytic_substances
 single_analytic_substances <- substances |>
   dplyr::filter(substance_cat == 'single' & sanction_type == "analytic")
 ```
@@ -188,7 +204,8 @@ single_analytic_substances |>
 
 Next create a dataset with the sanctions listing *multiple* substances in `substance_reason`. Store these in `multiple_analytic_substances`.
 
-```{r multiple_analytic_substances}
+```{r}
+#| label: multiple_analytic_substances
 multiple_analytic_substances <- substances |>
   dplyr::filter(substance_cat == 'multiple' & sanction_type == "analytic")
 ```
@@ -239,7 +256,8 @@ dplyr::sample_n(multiple_analytic_substances, size = 10, replace = FALSE) |>
 
 After confirming the pattern is working, the output will be stored in `tidy_multiple_substances`.
 
-```{r tidy_multiple_substances}
+```{r}
+#| label: tidy_multiple_substances
 tidy_multiple_substances <- dplyr::mutate(multiple_analytic_substances,
   # replace plurals
     substance_reason = stringr::str_replace_all(substance_reason,
@@ -252,7 +270,8 @@ tidy_multiple_substances <- dplyr::mutate(multiple_analytic_substances,
 
 With both single and multiple substances in tidy format, they can be combined together into a single `tidy_substances` dataset.
 
-```{r tidy_substances}
+```{r}
+#| label: tidy_substances
 tidy_substances <- rbind(single_analytic_substances, tidy_multiple_substances) 
 ```
 
@@ -264,7 +283,9 @@ tidy_substances |>
   head(10)
 ```
 
-```{r, include=FALSE, eval=FALSE}
+```{r}
+#| include: false
+#| eval: false
 dplyr::mutate(multiple_analytic_substances,
   # replace plurals
     substance_reason = stringr::str_replace_all(substance_reason,
@@ -286,20 +307,23 @@ To identify the [WADA banned substances](https://www.wada-ama.org/en/prohibited-
 
 `classify_wada_substances()` creates a `substance_group` variable with each of the WADA classifications (stored in `dopingdata::wada_classes`):
 
-```{r show-dopingdata-wada_classes}
+```{r}
+#| label: show-dopingdata-wada_classes
 dopingdata::wada_classes
 ```
 
 
 `dopingdata` stores vectors with each substance group in the WADA list (the `S1 ANABOLIC AGENTS` substances are below):
 
-```{r s1_substances}
+```{r}
+#| label: s1_substances
 head(dopingdata::s1_substances, 10)
 ```
 
 The substance group vectors are passed to make_regex() to create a regular expressions (`s1_regex`), which we can use to match the `substance_reason` column on (see the example using the live `tidy_substances` dataset built above):
 
-```{r veiw-s1}
+```{r}
+#| label: veiw-s1
 s1_regex <- make_regex(x = dopingdata::s1_substances, wb = TRUE)
 stringr::str_view(string = tidy_substances$substance_reason,
   pattern = s1_regex, match = TRUE)
@@ -307,7 +331,8 @@ stringr::str_view(string = tidy_substances$substance_reason,
 
 The output from `classify_wada_substances()` can be used to answer questions like: *what `substance_group`'s appear the most?*
 
-```{r demo_classify_wada_substances}
+```{r}
+#| label: demo_classify_wada_substances
 tidy_substances <- classify_wada_substances(
   usada_data = tidy_substances,
   subs_column = "substance_reason") 
@@ -323,7 +348,9 @@ tidy_substances <- classify_wada_substances(
 stackcallr::call_tree_dir("../R", root = "classify_wada_substances")
 ```
 
-```{r REMOVE-SUBSTANCE-DATA, echo=FALSE}
+```{r}
+#| label: REMOVE-SUBSTANCE-DATA
+#| echo: false
 remove(list = ls()[grep(pattern = "mult|single|pth|regex", ls())])
 ```
 
@@ -385,7 +412,9 @@ Any substances that are not classified from the existing WADA list can be added 
 
 `reclass_substance()` takes a `df`, `substance`, and `value`:
 
-```{r , eval=FALSE, echo=FALSE}
+```{r}
+#| eval: false
+#| echo: false
 tidy_substances |>
   dplyr::filter(
       substance_cat == "multiple" & 
@@ -577,7 +606,11 @@ dplyr::filter(tidy_substances, sanction_type == "non-analytic") |>
 ```
 
 
-```{r export_data, include=FALSE, echo=FALSE, eval=FALSE}
+```{r}
+#| label: export_data
+#| include: false
+#| echo: false
+#| eval: false
 export_data(x = tidy_substances, path = "../inst/extdata/demo")
 ```
 
