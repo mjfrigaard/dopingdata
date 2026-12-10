@@ -34,19 +34,19 @@ a `data.frame` of USADA sanctions
 ``` r
 # \donttest{
 get_sanctions_data()
-#> # A tibble: 1,060 × 5
+#> # A tibble: 1,061 × 5
 #>    Athlete        Sport `Substance/Reason` `Sanction Terms` `Sanction Announced`
 #>    <chr>          <chr> <chr>              <chr>            <chr>               
-#>  1 Foster, Shea   Para… Roxadustat         4-Year Suspensi… 10/30/2026          
-#>  2 Lingafeldt, S… Weig… Testosterone       1-Year Suspensi… 09/24/2026          
-#>  3 Samelo do Ama… Braz… Drostanolone; Nan… 3-Year Suspensi… 09/21/2026          
-#>  4 Oprea, Erin    Tria… Ostarine; LGD-403… 5-Year Suspensi… 09/11/2026          
-#>  5 Boyle, Evan    Cycl… Non-Analytical: 3… 16-Month Suspen… Original: 04/24/202…
-#>  6 Meador, Laura  Weig… Testosterone       4-Year Suspensi… 09/03/2026          
-#>  7 Porfírio de A… Braz… Cannabinoids       3-Month Suspens… 09/02/2026          
-#>  8 Oberst, Emily  Whee… Spironolactone     Public Warning   09/01/2026          
-#>  9 Hobbs, Aleia   Trac… Non-Analytical: U… 6-Month Suspens… 08/21/2026          
-#> 10 MacDermott, J… Weig… Spironolactone; A… 2-Year Suspensi… 08/20/2026          
-#> # ℹ 1,050 more rows
+#>  1 Pimenta, Pedro Braz… Clomiphene; Non-A… 1-Year Suspensi… Original: 09/26/202…
+#>  2 Holloway, Col… Bask… BPC-157; TB-500    2-Year Suspensi… 12/07/2026          
+#>  3 Foster, Shea   Para… Roxadustat         4-Year Suspensi… 10/30/2026          
+#>  4 Lingafeldt, S… Weig… Testosterone       1-Year Suspensi… 09/24/2026          
+#>  5 Samelo do Ama… Braz… Drostanolone; Nan… 3-Year Suspensi… 09/21/2026          
+#>  6 Oprea, Erin    Tria… Ostarine; LGD-403… 5-Year Suspensi… 09/11/2026          
+#>  7 Boyle, Evan    Cycl… Non-Analytical: 3… 16-Month Suspen… Original: 04/24/202…
+#>  8 Meador, Laura  Weig… Testosterone       4-Year Suspensi… 09/03/2026          
+#>  9 Porfírio de A… Braz… Cannabinoids       3-Month Suspens… 09/02/2026          
+#> 10 Oberst, Emily  Whee… Spironolactone     Public Warning   09/01/2026          
+#> # ℹ 1,051 more rows
 # }
 ```

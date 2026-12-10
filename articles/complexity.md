@@ -62,18 +62,18 @@ Any function or R6 class whose name never appears in a file under
 - `util_cache_is_stale`
 - `classify_wada_substances`
 - `clip_top_file`
-- `export_extdata`
 - `split_cols`
+- `export_extdata`
 - `dtstamp`
-- `get_recent_file`
 - `check_rtxt`
 - `guess_basename`
+- `get_recent_file`
 - `pivot_term_long`
-- `get_recent`
-- `verify_inst_path`
 - `export_data`
-- `clean_dates`
+- `verify_inst_path`
+- `get_recent`
 - `theme_ggp2g`
+- `clean_dates`
 
 This list comes from a name match, not line coverage. A function called
 only through another function is listed, and so is a Shiny module tested

@@ -51,15 +51,15 @@ usada_dates <- rbind(good_dates, cleaned_dates[nms])
 
 tidy_sports <- clean_sports(df = usada_dates, sport_col = "sport", tidy = TRUE)
 str(tidy_sports)
-#> 'data.frame':    715 obs. of  9 variables:
-#>  $ athlete           : chr  "foster, shea" "lingafeldt, seth" "samelo do amaral, rider" "oprea, erin" ...
-#>  $ sport             : chr  "para track & field" "weightlifting" "brazilian jiu-jitsu" "triathlon" ...
-#>  $ substance_reason  : chr  "roxadustat" "testosterone" "drostanolone; nandrolone; 19-norsteroids" "ostarine; lgd-4033; testosterone" ...
-#>  $ sanction_terms    : chr  "4-year suspension; loss of results" "1-year suspension; loss of results" "3-year suspension; loss of results" "5-year suspension; loss of results" ...
-#>  $ sanction_announced: chr  "10/30/2026" "09/24/2026" "09/21/2026" "09/11/2026" ...
-#>  $ sanction_date     : Date, format: "2026-10-30" "2026-09-24" ...
+#> 'data.frame':    716 obs. of  9 variables:
+#>  $ athlete           : chr  "holloway, collin" "foster, shea" "lingafeldt, seth" "samelo do amaral, rider" ...
+#>  $ sport             : chr  "basketball" "para track & field" "weightlifting" "brazilian jiu-jitsu" ...
+#>  $ substance_reason  : chr  "bpc-157; tb-500" "roxadustat" "testosterone" "drostanolone; nandrolone; 19-norsteroids" ...
+#>  $ sanction_terms    : chr  "2-year suspension; loss of results" "4-year suspension; loss of results" "1-year suspension; loss of results" "3-year suspension; loss of results" ...
+#>  $ sanction_announced: chr  "12/07/2026" "10/30/2026" "09/24/2026" "09/21/2026" ...
+#>  $ sanction_date     : Date, format: "2026-12-07" "2026-10-30" ...
 #>  $ support_personnel : logi  FALSE FALSE FALSE FALSE FALSE FALSE ...
-#>  $ paralympic        : logi  TRUE FALSE FALSE FALSE FALSE FALSE ...
+#>  $ paralympic        : logi  FALSE TRUE FALSE FALSE FALSE FALSE ...
 #>  $ multiple_sports   : logi  FALSE FALSE FALSE FALSE FALSE FALSE ...
 ```
 
@@ -96,7 +96,7 @@ the sanction. See the examples below:
 
 stringr::str_view(tidy_sports[['substance_reason']], 
   "use \\(epo & hgh\\)", match = TRUE)
-#> [696] │ erythropoietin (epo) and non-analytical: <use (epo & hgh)>
+#> [697] │ erythropoietin (epo) and non-analytical: <use (epo & hgh)>
 ```
 
 ``` r
@@ -132,7 +132,7 @@ substances |>
   dplyr::count(sanction_type, sort = TRUE)
 #>   sanction_type   n
 #> 1      analytic 557
-#> 2  non-analytic 158
+#> 2  non-analytic 159
 ```
 
 Now I can filter `substances` to the `analytical` sanctions in
@@ -156,12 +156,12 @@ substance_type_examples <- substances |>
   dplyr::select(athlete, substance_reason, sanction_type, substance_cat)
 substance_type_examples
 #> # A tibble: 4 × 4
-#>   athlete                 substance_reason           sanction_type substance_cat
-#>   <chr>                   <chr>                      <chr>         <chr>        
-#> 1 samelo do amaral, rider drostanolone; nandrolone;… analytic      multiple     
-#> 2 foster, shea            roxadustat                 analytic      single       
-#> 3 anmaw mengesha, adane   non-analytical: use (intr… non-analytic  multiple     
-#> 4 hobbs, aleia            non-analytical: use (intr… non-analytic  single
+#>   athlete               substance_reason             sanction_type substance_cat
+#>   <chr>                 <chr>                        <chr>         <chr>        
+#> 1 holloway, collin      bpc-157; tb-500              analytic      multiple     
+#> 2 foster, shea          roxadustat                   analytic      single       
+#> 3 anmaw mengesha, adane non-analytical: use (intrav… non-analytic  multiple     
+#> 4 hobbs, aleia          non-analytical: use (intrav… non-analytic  single
 ```
 
 ### Substance category
@@ -185,7 +185,7 @@ dplyr::mutate(substance_type_examples,
 #> # A tibble: 4 × 3
 #>   substance_reason                                      multiple single
 #>   <chr>                                                    <int>  <int>
-#> 1 drostanolone; nandrolone; 19-norsteroids                     1     NA
+#> 1 bpc-157; tb-500                                              1     NA
 #> 2 non-analytical: use (intravenous infusion); tampering        1     NA
 #> 3 non-analytical: use (intravenous infusion)                  NA      1
 #> 4 roxadustat                                                  NA      1
@@ -205,8 +205,8 @@ substances <- substances |>
 substances |> 
   dplyr::count(substance_cat, sort = TRUE)
 #>   substance_cat   n
-#> 1        single 530
-#> 2      multiple 185
+#> 1        single 529
+#> 2      multiple 187
 ```
 
 ## Single analytic substances
@@ -231,7 +231,7 @@ single_analytic_substances |>
 #> 1    androgenic anabolic steroid 46
 #> 2                   cannabinoids 46
 #> 3                       ostarine 40
-#> 4                     clomiphene 22
+#> 4                     clomiphene 21
 #> 5                   testosterone 16
 #> 6                      meldonium 14
 #> 7  dehydroepiandrosterone (dhea) 11
@@ -314,7 +314,7 @@ dplyr::mutate(substance_type_examples,
 #> # A tibble: 4 × 2
 #>   substance_reason                                      punct_match  
 #>   <chr>                                                 <chr>        
-#> 1 drostanolone; nandrolone; 19-norsteroids              ;, ;, -      
+#> 1 bpc-157; tb-500                                       -, ;, -      
 #> 2 roxadustat                                            NA           
 #> 3 non-analytical: use (intravenous infusion); tampering -, :, (, ), ;
 #> 4 non-analytical: use (intravenous infusion)            -, :, (, )
@@ -343,20 +343,20 @@ dplyr::sample_n(multiple_analytic_substances, size = 10, replace = FALSE) |>
         sep = "; |;\t|\\t|, |;| and |and a |and | & | / ") |> 
     dplyr::mutate(substance_reason = trimws(substance_reason, "both")) |> 
     dplyr::select(athlete, substance_reason)
-#> # A tibble: 30 × 2
-#>    athlete          substance_reason                       
-#>    <chr>            <chr>                                  
-#>  1 lewis-parry, chi drostanolone                           
-#>  2 lewis-parry, chi stanozolol                             
-#>  3 lewis-parry, chi dehydrochloromethyltestosterone (dhcmt)
-#>  4 lewis-parry, chi tampering                              
-#>  5 whitham, roger   boldenone                              
-#>  6 whitham, roger   gw1516                                 
-#>  7 whitham, roger   ibutamoren                             
-#>  8 whitham, roger   ostarine                               
-#>  9 silva, anderson  methyltestosterone                     
-#> 10 silva, anderson  hydrochlorothiazide                    
-#> # ℹ 20 more rows
+#> # A tibble: 27 × 2
+#>    athlete            substance_reason           
+#>    <chr>              <chr>                      
+#>  1 pennington, raquel 7-keto-dhea                
+#>  2 pennington, raquel aod-9064                   
+#>  3 forrest, evan      boldenone                  
+#>  4 forrest, evan      drostanolone               
+#>  5 forrest, evan      methandienone              
+#>  6 forrest, evan      nandrolone                 
+#>  7 forrest, evan      testosterone               
+#>  8 frazier, daniel    androgenic anabolic steroid
+#>  9 frazier, daniel    clomiphene                 
+#> 10 dolidze, roman     clomiphene                 
+#> # ℹ 17 more rows
 ```
 
 After confirming the pattern is working, the output will be stored in
@@ -393,7 +393,7 @@ tidy_substances |>
 #> 1                     ostarine 68
 #> 2  androgenic anabolic steroid 60
 #> 3                 cannabinoids 48
-#> 4                   clomiphene 36
+#> 4                   clomiphene 35
 #> 5                 testosterone 34
 #> 6                       gw1516 20
 #> 7          hydrochlorothiazide 17
@@ -811,11 +811,11 @@ tidy_substances |>
 #>  1 M1 MANIPULATION OF BLOOD                     3             NA
 #>  2 M2 CHEMICAL AND PHYSICAL MANIPULATION        1             NA
 #>  3 P1 BETA-BLOCKERS                             2             NA
-#>  4 S0 UNAPPROVED SUBSTANCES                     2             NA
+#>  4 S0 UNAPPROVED SUBSTANCES                     3             NA
 #>  5 S1 ANABOLIC AGENTS                         380             NA
-#>  6 S2 PEP HORMONES/G FACTORS/MIMETICS          49             NA
+#>  6 S2 PEP HORMONES/G FACTORS/MIMETICS          50             NA
 #>  7 S3 BETA-2 AGONISTS                          12             NA
-#>  8 S4 HORMONE AND METABOLIC MODULATORS        101             NA
+#>  8 S4 HORMONE AND METABOLIC MODULATORS        100             NA
 #>  9 S5 DIURETICS/MASKING AGENTS                 75             NA
 #> 10 S6 STIMULANTS                               79             NA
 #> 11 S7 NARCOTICS                                 2             NA

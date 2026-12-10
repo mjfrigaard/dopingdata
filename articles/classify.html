@@ -7,9 +7,9 @@
 <title>Classifying substances • dopingdata</title>
 <script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Ubuntu-0.5.0/font.css" rel="stylesheet">
-<link href="../deps/Ubuntu_Mono-0.5.0/font.css" rel="stylesheet">
-<link href="../deps/Fira_Sans_Condensed-0.5.0/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/IBM_Plex_Sans-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/IBM_Plex_Mono-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/IBM_Plex_Sans_Condensed-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Classifying substances">
@@ -126,15 +126,15 @@ article:</p>
 <span></span>
 <span><span class="va">tidy_sports</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/clean_sports.html">clean_sports</a></span><span class="op">(</span>df <span class="op">=</span> <span class="va">usada_dates</span>, sport_col <span class="op">=</span> <span class="st">"sport"</span>, tidy <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">tidy_sports</span><span class="op">)</span></span>
-<span><span class="co">#&gt; 'data.frame':    715 obs. of  9 variables:</span></span>
-<span><span class="co">#&gt;  $ athlete           : chr  "foster, shea" "lingafeldt, seth" "samelo do amaral, rider" "oprea, erin" ...</span></span>
-<span><span class="co">#&gt;  $ sport             : chr  "para track &amp; field" "weightlifting" "brazilian jiu-jitsu" "triathlon" ...</span></span>
-<span><span class="co">#&gt;  $ substance_reason  : chr  "roxadustat" "testosterone" "drostanolone; nandrolone; 19-norsteroids" "ostarine; lgd-4033; testosterone" ...</span></span>
-<span><span class="co">#&gt;  $ sanction_terms    : chr  "4-year suspension; loss of results" "1-year suspension; loss of results" "3-year suspension; loss of results" "5-year suspension; loss of results" ...</span></span>
-<span><span class="co">#&gt;  $ sanction_announced: chr  "10/30/2026" "09/24/2026" "09/21/2026" "09/11/2026" ...</span></span>
-<span><span class="co">#&gt;  $ sanction_date     : Date, format: "2026-10-30" "2026-09-24" ...</span></span>
+<span><span class="co">#&gt; 'data.frame':    716 obs. of  9 variables:</span></span>
+<span><span class="co">#&gt;  $ athlete           : chr  "holloway, collin" "foster, shea" "lingafeldt, seth" "samelo do amaral, rider" ...</span></span>
+<span><span class="co">#&gt;  $ sport             : chr  "basketball" "para track &amp; field" "weightlifting" "brazilian jiu-jitsu" ...</span></span>
+<span><span class="co">#&gt;  $ substance_reason  : chr  "bpc-157; tb-500" "roxadustat" "testosterone" "drostanolone; nandrolone; 19-norsteroids" ...</span></span>
+<span><span class="co">#&gt;  $ sanction_terms    : chr  "2-year suspension; loss of results" "4-year suspension; loss of results" "1-year suspension; loss of results" "3-year suspension; loss of results" ...</span></span>
+<span><span class="co">#&gt;  $ sanction_announced: chr  "12/07/2026" "10/30/2026" "09/24/2026" "09/21/2026" ...</span></span>
+<span><span class="co">#&gt;  $ sanction_date     : Date, format: "2026-12-07" "2026-10-30" ...</span></span>
 <span><span class="co">#&gt;  $ support_personnel : logi  FALSE FALSE FALSE FALSE FALSE FALSE ...</span></span>
-<span><span class="co">#&gt;  $ paralympic        : logi  TRUE FALSE FALSE FALSE FALSE FALSE ...</span></span>
+<span><span class="co">#&gt;  $ paralympic        : logi  FALSE TRUE FALSE FALSE FALSE FALSE ...</span></span>
 <span><span class="co">#&gt;  $ multiple_sports   : logi  FALSE FALSE FALSE FALSE FALSE FALSE ...</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="aafs-vs-adrvs">AAFs vs ADRVs<a class="anchor" aria-label="anchor" href="#aafs-vs-adrvs"></a>
@@ -166,7 +166,7 @@ behind the sanction. See the examples below:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stringr</span><span class="fu">::</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_view.html" class="external-link">str_view</a></span><span class="op">(</span><span class="va">tidy_sports</span><span class="op">[[</span><span class="st">'substance_reason'</span><span class="op">]</span><span class="op">]</span>, </span>
 <span>  <span class="st">"use \\(epo &amp; hgh\\)"</span>, match <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">[696] │</span> erythropoietin (epo) and non-analytical: <span style="color: #00BBBB;">&lt;use (epo &amp; hgh)&gt;</span></span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #555555;">[697] │</span> erythropoietin (epo) and non-analytical: <span style="color: #00BBBB;">&lt;use (epo &amp; hgh)&gt;</span></span></span></code></pre></div>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stringr</span><span class="fu">::</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_view.html" class="external-link">str_view</a></span><span class="op">(</span><span class="va">tidy_sports</span><span class="op">[[</span><span class="st">'substance_reason'</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  <span class="st">"tampering, complicity"</span>, match <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -196,7 +196,7 @@ variable in a new intermediate <code>substances</code> dataset:</p>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">sanction_type</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   sanction_type   n</span></span>
 <span><span class="co">#&gt; 1      analytic 557</span></span>
-<span><span class="co">#&gt; 2  non-analytic 158</span></span></code></pre></div>
+<span><span class="co">#&gt; 2  non-analytic 159</span></span></code></pre></div>
 <p>Now I can filter <code>substances</code> to the
 <code>analytical</code> sanctions in <code>sanction_type</code>.</p>
 <div class="section level4">
@@ -217,12 +217,12 @@ vs. multiple substance/reason):</p>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">athlete</span>, <span class="va">substance_reason</span>, <span class="va">sanction_type</span>, <span class="va">substance_cat</span><span class="op">)</span></span>
 <span><span class="va">substance_type_examples</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 4</span></span></span>
-<span><span class="co">#&gt;   athlete                 substance_reason           sanction_type substance_cat</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> samelo do amaral, rider drostanolone; nandrolone;… analytic      multiple     </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> foster, shea            roxadustat                 analytic      single       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> anmaw mengesha, adane   non-analytical: use (intr… non-analytic  multiple     </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> hobbs, aleia            non-analytical: use (intr… non-analytic  single</span></span></code></pre></div>
+<span><span class="co">#&gt;   athlete               substance_reason             sanction_type substance_cat</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> holloway, collin      bpc-157; tb-500              analytic      multiple     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> foster, shea          roxadustat                   analytic      single       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> anmaw mengesha, adane non-analytical: use (intrav… non-analytic  multiple     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> hobbs, aleia          non-analytical: use (intrav… non-analytic  single</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">
@@ -246,7 +246,7 @@ separated by a regular expression:</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 3</span></span></span>
 <span><span class="co">#&gt;   substance_reason                                      multiple single</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> drostanolone; nandrolone; 19-norsteroids                     1     <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> bpc-157; tb-500                                              1     <span style="color: #BB0000;">NA</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> non-analytical: use (intravenous infusion); tampering        1     <span style="color: #BB0000;">NA</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> non-analytical: use (intravenous infusion)                  <span style="color: #BB0000;">NA</span>      1</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> roxadustat                                                  <span style="color: #BB0000;">NA</span>      1</span></span></code></pre></div>
@@ -262,8 +262,8 @@ substance or reason.</p>
 <span><span class="va">substances</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">substance_cat</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   substance_cat   n</span></span>
-<span><span class="co">#&gt; 1        single 530</span></span>
-<span><span class="co">#&gt; 2      multiple 185</span></span></code></pre></div>
+<span><span class="co">#&gt; 1        single 529</span></span>
+<span><span class="co">#&gt; 2      multiple 187</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
@@ -284,7 +284,7 @@ substance or reason.</p>
 <span><span class="co">#&gt; 1    androgenic anabolic steroid 46</span></span>
 <span><span class="co">#&gt; 2                   cannabinoids 46</span></span>
 <span><span class="co">#&gt; 3                       ostarine 40</span></span>
-<span><span class="co">#&gt; 4                     clomiphene 22</span></span>
+<span><span class="co">#&gt; 4                     clomiphene 21</span></span>
 <span><span class="co">#&gt; 5                   testosterone 16</span></span>
 <span><span class="co">#&gt; 6                      meldonium 14</span></span>
 <span><span class="co">#&gt; 7  dehydroepiandrosterone (dhea) 11</span></span>
@@ -358,7 +358,7 @@ match on (i.e., any substances listing
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 2</span></span></span>
 <span><span class="co">#&gt;   substance_reason                                      punct_match  </span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                 <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> drostanolone; nandrolone; 19-norsteroids              ;, ;, -      </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> bpc-157; tb-500                                       -, ;, -      </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> roxadustat                                            <span style="color: #BB0000;">NA</span>           </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> non-analytical: use (intravenous infusion); tampering -, :, (, ), ;</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> non-analytical: use (intravenous infusion)            -, :, (, )</span></span></code></pre></div>
@@ -384,20 +384,20 @@ substances, and 3) trims the white space from the tidy
 <span>        sep <span class="op">=</span> <span class="st">"; |;\t|\\t|, |;| and |and a |and | &amp; | / "</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>    <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>substance_reason <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/trimws.html" class="external-link">trimws</a></span><span class="op">(</span><span class="va">substance_reason</span>, <span class="st">"both"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>    <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">athlete</span>, <span class="va">substance_reason</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 30 × 2</span></span></span>
-<span><span class="co">#&gt;    athlete          substance_reason                       </span></span>
-<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> lewis-parry, chi drostanolone                           </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> lewis-parry, chi stanozolol                             </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> lewis-parry, chi dehydrochloromethyltestosterone (dhcmt)</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> lewis-parry, chi tampering                              </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> whitham, roger   boldenone                              </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> whitham, roger   gw1516                                 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> whitham, roger   ibutamoren                             </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> whitham, roger   ostarine                               </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> silva, anderson  methyltestosterone                     </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> silva, anderson  hydrochlorothiazide                    </span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 20 more rows</span></span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 27 × 2</span></span></span>
+<span><span class="co">#&gt;    athlete            substance_reason           </span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> pennington, raquel 7-keto-dhea                </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> pennington, raquel aod-9064                   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> forrest, evan      boldenone                  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> forrest, evan      drostanolone               </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> forrest, evan      methandienone              </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> forrest, evan      nandrolone                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> forrest, evan      testosterone               </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> frazier, daniel    androgenic anabolic steroid</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> frazier, daniel    clomiphene                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> dolidze, roman     clomiphene                 </span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 17 more rows</span></span></span></code></pre></div>
 <p>After confirming the pattern is working, the output will be stored in
 <code>tidy_multiple_substances</code>.</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
@@ -423,7 +423,7 @@ dataset.</p>
 <span><span class="co">#&gt; 1                     ostarine 68</span></span>
 <span><span class="co">#&gt; 2  androgenic anabolic steroid 60</span></span>
 <span><span class="co">#&gt; 3                 cannabinoids 48</span></span>
-<span><span class="co">#&gt; 4                   clomiphene 36</span></span>
+<span><span class="co">#&gt; 4                   clomiphene 35</span></span>
 <span><span class="co">#&gt; 5                 testosterone 34</span></span>
 <span><span class="co">#&gt; 6                       gw1516 20</span></span>
 <span><span class="co">#&gt; 7          hydrochlorothiazide 17</span></span>
@@ -798,11 +798,11 @@ Analytical Findings</a>.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> M1 MANIPULATION OF BLOOD                     3             <span style="color: #BB0000;">NA</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> M2 CHEMICAL AND PHYSICAL MANIPULATION        1             <span style="color: #BB0000;">NA</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> P1 BETA-BLOCKERS                             2             <span style="color: #BB0000;">NA</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> S0 UNAPPROVED SUBSTANCES                     2             <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> S0 UNAPPROVED SUBSTANCES                     3             <span style="color: #BB0000;">NA</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> S1 ANABOLIC AGENTS                         380             <span style="color: #BB0000;">NA</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> S2 PEP HORMONES/G FACTORS/MIMETICS          49             <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> S2 PEP HORMONES/G FACTORS/MIMETICS          50             <span style="color: #BB0000;">NA</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> S3 BETA-2 AGONISTS                          12             <span style="color: #BB0000;">NA</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> S4 HORMONE AND METABOLIC MODULATORS        101             <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> S4 HORMONE AND METABOLIC MODULATORS        100             <span style="color: #BB0000;">NA</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> S5 DIURETICS/MASKING AGENTS                 75             <span style="color: #BB0000;">NA</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> S6 STIMULANTS                               79             <span style="color: #BB0000;">NA</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> S7 NARCOTICS                                 2             <span style="color: #BB0000;">NA</span></span></span>
