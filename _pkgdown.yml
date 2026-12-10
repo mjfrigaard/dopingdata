@@ -22,8 +22,9 @@ navbar:
         href: articles/viz-counts.html
       - text: -------
       - text: "Code health"
+        href: articles/code-health.html
       - text: Code complexity
-        href: articles/complexity.html
+        href: articles/code-complexity.html
 
 reference:
 - title: Harvesting Data
